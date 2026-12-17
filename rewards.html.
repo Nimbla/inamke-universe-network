@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Rewards | Inamke Universe Network</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #081321;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+.header, .card {
+  background: #14243a;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+h1, h2 { color: #d4af37; }
+.small { color: #b7c3d4; font-size: 13px; }
+a { color: #d4af37; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<p class="small">INAMKE UNIVERSE NETWORK</p>
+<h1>My Rewards</h1>
+<p>View your points and follow future reward updates.</p>
+<a href="index.html">← Back to Dashboard</a>
+</div>
+
+<div class="card">
+<h2>My Points</h2>
+<p>Your verified points balance will appear here.</p>
+<p class="small">Points are recorded from eligible platform activities.</p>
+</div>
+
+<div class="card">
+<h2>Reward Status</h2>
+<p>Rewards and cash withdrawals are not available yet.</p>
+<p class="small">Any future reward programme will be subject to official platform terms.</p>
+</div>
+
+</div>
+</body>
+</html>
