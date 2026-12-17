@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Promotion | Inamke Universe Network</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #081321;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+.header, .card {
+  background: #14243a;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+h1, h2 { color: #d4af37; }
+.small { color: #b7c3d4; font-size: 13px; }
+a { color: #d4af37; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+<p class="small">INAMKE UNIVERSE NETWORK</p>
+<h1>Business Promotion</h1>
+<p>Promote your business or service through Inamke Universe Network.</p>
+<a href="index.html">← Back to Dashboard</a>
+</div>
+
+<div class="card">
+<h2>Submit Your Business</h2>
+<p>Business promotion submissions will be available here.</p>
+<p class="small">Requests will be reviewed by the platform administration before approval.</p>
+</div>
+
+<div class="card">
+<h2>My Promotion Requests</h2>
+<p>Your submitted promotion requests and their review status will appear here.</p>
+</div>
+
+</div>
+</body>
+</html>
