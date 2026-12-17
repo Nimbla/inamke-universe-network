@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Inamke Universe Network, a worldwide internet-sharing and rewards platform.">
+  <title>Inamke Universe Network</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+/* INAMKE UNIVERSE PREMIUM DASHBOARD */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 22px;
+  max-width: 1400px;
+  margin: 20px auto;
+  align-items: start;
+}
+
+.sidebar {
+  background: #111c2e;
+  border: 1px solid #293b55;
+  border-radius: 16px;
+  padding: 22px 16px;
+  min-height: 520px;
+  position: sticky;
+  top: 20px;
+}
+
+.sidebar h3 {
+  color: #ffffff;
+  font-size: 17px;
+  text-align: center;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 13px;
+  color: #d0d9e7;
+  text-decoration: none;
+  border-radius: 9px;
+  background: #17263b;
+  border: 1px solid transparent;
+}
+
+.sidebar nav a:hover {
+  color: #f2d58a;
+  border-color: #d9b45b;
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .sidebar {
+    position: static;
+    min-height: auto;
+  }
+
+  .sidebar nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 15px;
+  }
+
+  .sidebar nav a {
+    text-align: center;
+    padding: 11px 6px;
+    font-size: 13px;
+  }
+}
+
+    
+:root {
+  color-scheme: dark;
+  --bg: #080e19;
+  --surface: #111c2e;
+  --surface-strong: #17263b;
+  --border: #293b55;
+  --accent: #d9b45b;
+  --gold-light: #f2d58a;
+  --text: #ffffff;
+  --muted: #aab8cb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 14px;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  background: var(--surface);
+  padding: 26px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 45px rgba(0,0,0,.3);
+}
+
+h1 {
+  text-align: center;
+  color: var(--accent);
+  font-size: 28px;
+}
+
+h2 {
+  text-align: left;
+  font-size: 23px;
+  color: var(--gold-light);
+}
+
+h3 {
+  margin-top: 0;
+  color: var(--gold-light);
+}
+
+p {
+  color: #d0d9e7;
+  line-height: 1.6;
+}
+
+input, button, textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+input, textarea, select {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: white;
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #101827;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+button.secondary {
+  background: #293b55;
+  color: white;
+}
+
+.switch {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#message, #dashboardMessage {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.card {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+  margin: 16px 0;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.points {
+  font-size: 38px;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.admin {
+  display: none;
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.member-card, .report-card {
+  padding: 14px;
+  margin: 10px 0;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+details {
+  text-align: left;
+}
+
+summary {
+  cursor: pointer;
+  padding: 8px;
+}
+
+a {
+  color: var(--gold-light);
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.status-grid p {
+  padding: 14px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+#dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#dashboard .card {
+  transition: border-color .2s ease;
+}
+
+#dashboard .card:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .container {
+    margin: 12px auto;
+    padding: 16px;
+  }
+
+  #dashboard .card {
+    padding: 15px;
+  }
+}
+
+      
+      
+      
+      
+      
+      
+      
+      
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+.dashboard-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.dashboard-navigation .nav-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.dashboard-navigation .nav-card span:first-child {
+  color: #D4AF37;
+  font-size: 19px;
+}
+
+.dashboard-navigation .nav-card span:last-child {
+  margin-left: auto;
+  color: #D4AF37;
+}
+
+.dashboard-navigation .nav-card:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: #D4AF37;
+  transform: translateX(3px);
+}
+
+.dashboard-main [id] {
+  scroll-margin-top: 25px;
+}
+
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>INAMKE UNIVERSE NETWORK</h1>
+    
+
+<section id="welcomeSection">
+  <h2>Welcome to Inamke Universe Network</h2>
+
+  <p>
+    Inamke Universe Network is a worldwide digital network designed
+    to connect people, encourage participation and create opportunities
+    through online activities and business promotion.
+  </p>
+
+  <h3>What Is Inamke Universe Network?</h3>
+  <p>
+    Our platform brings members together in one digital community where
+    they can participate in activities, explore opportunities and stay
+    connected.
+  </p>
+
+  <h3>What Can You Do Here?</h3>
+  <ul>
+    <li>Join a growing worldwide digital community.</li>
+    <li>Participate in available platform activities.</li>
+    <li>Explore business promotion opportunities.</li>
+    <li>Track your account activities and reward points.</li>
+  </ul>
+
+  <h3>How to Join</h3>
+  <p>
+    Create an account to access your member dashboard and explore
+    the available features of the network.
+  </p>
+
+  
+<p style="text-align:center;">
+  Welcome to Inamke Universe Network.
+</p>
+
+<p style="text-align:center;">
+  <a href="privacy.html" target="_blank" rel="noopener noreferrer">
+    Privacy Policy
+  </a>
+</p>
+
+<p style="text-align:center;">
+  <a href="terms.html" target="_blank" rel="noopener noreferrer">
+    Terms &amp; Conditions
+  </a>
+</p>
+
+  
+
+  
+    
+  
+
+
+<div class="welcome-actions">
+  <button type="button" id="welcomeRegisterButton">Create Account</button>
+  <button type="button" class="secondary" id="welcomeLoginButton">Log In</button>
+</div>
+    </section>
+  
+
+
+    <section id="authSection" class="hidden">
+      <h2 id="formTitle">Create Your Account</h2>
+      <p style="text-align:center;">Join our worldwide community.</p>
+      <form id="authForm">
+        <input id="name" type="text" placeholder="Your name" autocomplete="name" required>
+        <input id="email" type="email" placeholder="Email address" autocomplete="email" required>
+        <input id="password" type="password" placeholder="Password (minimum 6 characters)" minlength="6" autocomplete="new-password" required>
+
+<button id="togglePasswordButton" type="button" class="secondary">
+  Show Password
+</button>
+        <button id="submitButton" type="submit">Create Account</button>
+      </form>
+<div id="termsAgreementContainer">
+  <p><strong>Required: Please read before creating your account.</strong></p>
+  <label>
+    <input type="checkbox" id="termsAgreement" required>
+    I understand that I must tick this box to confirm that I have read and agree to the
+    <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    and
+    <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.
+    I cannot create an account without accepting them.
+  </label>
+</div>
+  
+    
+  
+    
+    
+    
+  
+
+
+      <button class="secondary" id="googleButton" type="button">Continue with Google</button>
+      <p id="forgotPasswordContainer" class="hidden" style="text-align:center;">
+  <a href="#" id="forgotPasswordButton">Forgot Password?</a>
+</p>
+      <p class="switch" id="switchMode" role="button" tabindex="0">Already have an account? Log in</p>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+    <section id="resetPasswordSection" class="hidden">
+  <h2>Reset Your Password</h2>
+  <p>Enter your new password below.</p>
+
+  <input
+    id="newPassword"
+    type="password"
+    placeholder="New password (minimum 6 characters)"
+    minlength="6"
+    required
+  >
+
+  <input
+    id="confirmNewPassword"
+    type="password"
+    placeholder="Confirm your new password"
+    minlength="6"
+    required
+  >
+
+  <button type="button" id="saveNewPasswordButton">
+    Save New Password
+  </button>
+
+  <p id="resetPasswordMessage" role="status" aria-live="polite"></p>
+</section>
+
+    
+<section id="dashboard" class="hidden">
+
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <h3>INAMKE <span style="color:#d9b45b;">UNIVERSE</span></h3>
+    <p class="small">GLOBAL NETWORK</p>
+
+    
+<nav class="dashboard-navigation">
+  <a href="#dashboard" class="nav-card">
+    <span>◈</span> Overview <span>→</span>
+  </a>
+  <a href="#myAccount" class="nav-card">
+    <span>👤</span> My Account <span>→</span>
+  </a>
+  <a href="#myActivities" class="nav-card">
+    <span>◷</span> Activities <span>→</span>
+  </a>
+  <a href="#myRewards" class="nav-card">
+    <span>✦</span> Rewards <span>→</span>
+  </a>
+  <a href="#businessPromotion" class="nav-card">
+    <span>▣</span> Business Promotion <span>→</span>
+  </a>
+  <a href="#support" class="nav-card">
+    <span>◉</span> Support <span>→</span>
+  </a>
+</nav>
+
+      
+      
+      
+      
+      
+      
+    
+  </aside>
+
+  <main class="dashboard-main">
+<div class="card" id="myAccount">
+    <p class="small">INAMKE UNIVERSE NETWORK</p>
+    <h2>Welcome to Your Dashboard</h2>
+    <p>Your global digital membership space. Manage your account, follow your activity and explore platform services.</p>
+    <p id="welcome"></p>
+    <p><strong>Membership:</strong> Inamke Universe Network Member</p>
+    <p><strong>Account security:</strong> Protected login</p>
+  </div>
+
+  <h3 id="dashboard">My Overview</h3>
+  <div class="status-grid">
+    <div class="card">
+      <p class="small">MY VERIFIED POINTS</p>
+      <div class="points" id="points">0</div>
+      <p class="small">Points from recorded activity</p>
+    </div>
+
+    <div class="card">
+      <p class="small">MEMBERSHIP STATUS</p>
+      <h3>Active</h3>
+      <p class="small">Registered member</p>
+    </div>
+
+    <div class="card">
+      <p class="small">REWARD STATUS</p>
+      <h3>Coming Soon</h3>
+      <p class="small">Cash withdrawals are not available</p>
+    </div>
+  </div>
+
+  <div class="card" id="myActivities">
+    <h3>My Activity History</h3>
+    <div id="memberActivity">Loading activity...</div>
+  </div>
+
+  <h3>Network Services</h3>
+  
+<div class="card" id="businessPromotion">
+  <h3>Business Promotion</h3>
+  <p>Submit your business or service for consideration on Inamke Universe Network.</p>
+
+  <form id="businessPromotionForm">
+    <input
+      type="text"
+      id="promotionBusinessName"
+      placeholder="Business name"
+      required
+    >
+
+    <select id="promotionCategory" required>
+      <option value="">Select business category</option>
+      <option value="Technology">Technology</option>
+      <option value="Fashion">Fashion and Beauty</option>
+      <option value="Food">Food and Agriculture</option>
+      <option value="Education">Education</option>
+      <option value="Travel">Travel and Tourism</option>
+      <option value="Health">Health and Wellness</option>
+      <option value="Entertainment">Entertainment and Media</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <textarea
+      id="promotionDescription"
+      placeholder="Describe your business or service"
+      required
+    ></textarea>
+    
+<input
+  type="text"
+  id="promotionProductName"
+  placeholder="Product or service name"
+  required
+>
+
+<textarea
+  id="promotionProductDetails"
+  placeholder="Describe the product or service you want us to advertise"
+  required
+></textarea>
+
+<textarea
+  id="promotionBenefits"
+  placeholder="What benefits will customers get? (Optional)"
+></textarea>
+
+<input
+  type="text"
+  id="promotionAudience"
+  placeholder="Who are your target customers?"
+>
+
+<input
+  type="text"
+  id="promotionLocation"
+  placeholder="Business location or service coverage"
+>
+
+<textarea
+  id="promotionOffer"
+  placeholder="Special offer, discount or promotion (Optional)"
+></textarea>
+
+<textarea
+  id="promotionMessage"
+  placeholder="What message should customers see in your advertisement?"
+  required
+></textarea>
+
+    <select id="promotionGoal" required>
+      <option value="">What do you want to promote?</option>
+      <option value="Brand Awareness">Brand Awareness</option>
+      <option value="Website Traffic">Website Traffic</option>
+      <option value="Product Sales">Product Sales</option>
+      <option value="Service Promotion">Service Promotion</option>
+      <option value="Audience Growth">Audience Growth</option>
+    </select>
+
+    <input
+      type="url"
+      id="promotionWebsite"
+      placeholder="Website or social media link (optional)"
+    >
+
+    <input
+      type="email"
+      id="promotionEmail"
+      placeholder="Business contact email (optional)"
+    >
+
+    <input
+      type="tel"
+      id="promotionPhone"
+      placeholder="Business contact phone (optional)"
+    >
+
+    <button type="submit" id="submitPromotionButton">
+      Submit Business for Review
+    </button>
+  </form>
+
+  <p id="promotionMessage" role="status"></p>
+
+  <h3>My Promotion Requests</h3>
+  <div id="myPromotionRequests">
+    Your submitted requests will appear here.
+  </div>
+</div>
+
+    
+    
+    
+  
+
+  
+    
+    
+  
+
+  <div class="card" id="myRewards">
+    <h3>Rewards Overview</h3>
+    <p><strong>Current points:</strong> <span id="rewardPoints">0</span></p>
+    <p><strong>Withdrawal status:</strong> Not available yet</p>
+    <p class="small">Points are not currently redeemable for cash. Earnings are not guaranteed.</p>
+  </div>
+
+  <div class="card">
+    <h3>Payout Account</h3>
+    <p>Payment account setup is coming soon.</p>
+    <p class="small">Payout status: Not available yet</p>
+  </div>
+
+  <div class="card">
+    <h3>Platform Status</h3>
+    <p><strong>Membership:</strong> Active platform registration</p>
+    <p><strong>Points system:</strong> Recording status only</p>
+    <p><strong>Withdrawals:</strong> Not available yet</p>
+  </div>
+
+  
+    
+    
+  
+
+  
+    
+    
+    
+  
+
+  <div class="card" id="support">
+    <h3>Contact &amp; Support</h3>
+    <p>Need help with your account? <a href="mailto:inamkeuniverse@gmail.com">inamkeuniverse@gmail.com</a></p>
+  </div>
+
+  <button class="secondary" id="logoutButton" type="button">Log Out</button>
+  <p id="dashboardMessage" role="status" aria-live="polite"></p>
+
+  </main>
+</div>
+</section>
+
+      
+      
+
+      
+        
+        
+        
+        
+      
+
+      
+        
+        
+        
+      
+
+      
+        
+        
+      
+
+      
+        
+        
+        
+        
+        
+        
+      
+
+      
+        
+        
+        
+        
+      
+
+      
+        
+        
+        
+      
+
+      
+        
+        
+      
+
+      
+        
+        
+        
+      
+
+      
+        
+        
+      
+
+      
+      
+    
+
+    
+      
+    
+  </main>
+
+  <section id="adminPanel" class="admin">
+    <h2>Inamke Universe Network — Admin Dashboard</h2>
+    <p id="adminStatus" role="status" aria-live="polite">Checking administrator access...</p>
+    <div id="adminStats"></div>
+    <div class="card" id="adminBusinessPromotion">
+  <h3>Business Promotion Management</h3>
+  <p class="small">Review and manage business promotion requests submitted by members.</p>
+
+  <div id="adminPromotionRequests">
+    Loading business promotion requests...
+  </div>
+</div>
+    
+
+  
+<div class="card" id="revenueManagement">
+  <h3>Revenue Management</h3>
+  <p class="small">Review recorded payments and transaction history.</p>
+  <div id="adminRevenue">
+    Loading revenue records...
+  </div>
+</div>
+
+</div>
+
+<div class="card" id="recordIncome">
+  <h3>Record Business Income</h3>
+  <p class="small">Record actual payments received by Inamke Universe.</p>
+
+  <input type="text" id="incomeDescription" placeholder="Payment description">
+
+  <select id="incomeType">
+    <option value="">Select income source</option>
+    <option value="Membership">Membership</option>
+    <option value="Business Promotion">Business Promotion</option>
+    <option value="Advertising">Advertising</option>
+    <option value="Affiliate">Affiliate Income</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input type="number" id="incomeAmount" placeholder="Amount" min="0.01" step="0.01">
+
+  <select id="incomeCurrency">
+    <option value="NGN">NGN - Nigerian Naira</option>
+    <option value="USD">USD - US Dollar</option>
+  </select>
+
+  <input type="text" id="incomeReference" placeholder="Payment reference (optional)">
+
+  <button type="button" id="recordIncomeButton">Record Income</button>
+  <p id="incomeMessage" role="status"></p>
+</div>
+
+<div class="card" id="revenueBreakdown">
+  <h3>Revenue Breakdown</h3>
+  <p class="small">Verified revenue grouped by transaction type and currency.</p>
+  <div id="adminRevenueBreakdown">
+    Loading revenue breakdown...
+  </div>
+</div>
+
+<div class="card" id="expensesManagement">
+  <h3>Expenses Management</h3>
+  <p class="small">Record and monitor Inamke Universe business expenses.</p>
+
+  <h3>Record New Expense</h3>
+
+  <input type="text" id="expenseDescription" placeholder="Expense description">
+
+  <select id="expenseCategory">
+    <option value="">Select expense category</option>
+    <option value="Advertising">Advertising</option>
+    <option value="Hosting">Server and Hosting</option>
+    <option value="Software">Software Subscriptions</option>
+    <option value="Marketing">Marketing</option>
+    <option value="Operations">Operations</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input type="number" id="expenseAmount" placeholder="Amount" min="0.01" step="0.01">
+
+  <select id="expenseCurrency">
+    <option value="NGN">NGN - Nigerian Naira</option>
+    <option value="USD">USD - US Dollar</option>
+  </select>
+
+  <input type="date" id="expenseDate">
+
+  <button type="button" id="saveExpenseButton">Save Expense</button>
+
+  <p id="expenseMessage" role="status"></p>
+
+  <h3>Expense Summary</h3>
+  <div id="expenseSummary">Loading expenses...</div>
+
+  <h3>Expense History</h3>
+  <div id="expenseHistory">Loading expense records...</div>
+</div>
+
+  
+  
+    
+  
+
+  
+  
+  
+
+  
+  
+
+  
+
+  
+
+  
+    
+    
+    
+    
+    
+    
+    
+  
+
+  
+
+  
+    
+    
+  
+
+  
+
+  
+
+  
+
+  
+  
+
+  
+  
+
+
+    
+  
+
+
+
+
+    <h3>Registered Members</h3>
+    <input type="search" id="memberSearch" placeholder="Search by member name or account ID" aria-label="Search members by name or account ID">
+    <div id="adminMembers">Loading...</div>
+    <h3>Member Activity Report</h3>
+    <div id="memberActivityReport">Loading report...</div>
+<div class="card" id="policyAcceptanceReport">
+  <h3>Policy Acceptance Report</h3>
+  <p class="small">Monitor members who have accepted the Privacy Policy and Terms & Conditions.</p>
+
+  <div id="policyAcceptanceSummary">
+    Loading policy acceptance summary...
+  </div>
+
+  <h3>Member Acceptance Records</h3>
+  <div id="policyAcceptanceRecords">
+    Loading acceptance records...
+  </div>
+</div>
+
+    <h3>Recent Sharing Activity</h3>
+    <div id="adminActivity">Loading...</div>
+<div class="card" id="profitLossManagement">
+  <h3>Net Profit & Loss Management</h3>
+  <p class="small">Monitor actual business revenue, expenses and financial performance.</p>
+
+  <h3>Financial Overview — NGN</h3>
+  <div id="profitLossNGN">
+    Loading financial summary...
+  </div>
+
+  <h3>Financial Overview — USD</h3>
+  <div id="profitLossUSD">
+    Loading financial summary...
+  </div>
+
+  <h3>Monthly Financial Performance</h3>
+  <div id="monthlyProfitLoss">
+    Loading monthly report...
+  </div>
+</div>
+</section>
+
+  
+
+  
+  
+
+  
+  
+    
+  
+
+  
+  
+    
+  
+
+  
+  
+    
+  
+
+
+
+  <script>
+    const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
+
+    if (!window.supabase) {
+      document.getElementById("message").textContent = "Unable to load the authentication service. Please check your internet connection.";
+      throw new Error("Supabase client library failed to load");
+    }
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const authSection = document.getElementById("authSection");
+    const dashboard = document.getElementById("dashboard");
+    const form = document.getElementById("authForm");
+    const message = document.getElementById("message");
+    const dashboardMessage = document.getElementById("dashboardMessage");
+
+    let loginMode = false;
+    let dashboardUserId = null;
+
+    function escapeText(value) {
+      const element = document.createElement("span");
+      element.textContent = value == null ? "" : String(value);
+      return element.innerHTML;
+    }
+
+    function showMessage(text) { message.textContent = text; }
+
+    
+function setLoginMode(value) {
+  loginMode = value;
+  document.getElementById("formTitle").textContent = loginMode ? "Welcome Back" : "Create Your Account";
+  document.getElementById("submitButton").textContent = loginMode ? "Log In" : "Create Account";
+
+  const nameInput = document.getElementById("name");
+  nameInput.classList.toggle("hidden", loginMode);
+  nameInput.required = !loginMode;
+
+  const termsContainer = document.getElementById("termsAgreementContainer");
+  const termsCheckbox = document.getElementById("termsAgreement");
+
+  termsContainer.classList.toggle("hidden", loginMode);
+  document.getElementById("forgotPasswordContainer").classList.toggle("hidden", !loginMode);
+  termsCheckbox.required = !loginMode;
+
+  document.getElementById("password").autocomplete = loginMode ? "current-password" : "new-password";
+  document.getElementById("switchMode").textContent = loginMode ? "Need an account? Sign up" : "Already have an account? Log in";
+  showMessage("");
+}
+document.getElementById("togglePasswordButton").addEventListener("click", () => {
+  const passwordInput = document.getElementById("password");
+  const toggleButton = document.getElementById("togglePasswordButton");
+
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    toggleButton.textContent = "Hide Password";
+  } else {
+    passwordInput.type = "password";
+    toggleButton.textContent = "Show Password";
+  }
+});
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    
+
+    function toggleSwitchMode() { setLoginMode(!loginMode); }
+document.getElementById("welcomeRegisterButton").addEventListener("click", () => {
+  document.getElementById("welcomeSection").classList.add("hidden");
+  authSection.classList.remove("hidden");
+  setLoginMode(false);
+});
+
+document.getElementById("welcomeLoginButton").addEventListener("click", () => {
+  document.getElementById("welcomeSection").classList.add("hidden");
+  authSection.classList.remove("hidden");
+  setLoginMode(true);
+});
+    document.getElementById("switchMode").addEventListener("click", toggleSwitchMode);
+    document.getElementById("switchMode").addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.prevent.preventDefault();
+        toggleSwitchMode();
+      }
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      const submitButton = document.getElementById("submitButton");
+      submitButton.disabled = true;
+      showMessage("Please wait...");
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const name = document.getElementById("name").value.trim();
+
+      try {
+        if (loginMode) {
+          const { error } = await db.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+        } else {
+  const termsCheckbox = document.getElementById("termsAgreement");
+
+  if (!termsCheckbox || !termsCheckbox.checked) {
+    showMessage("Account creation blocked! You must tick the agreement box and accept the Privacy Policy and Terms & Conditions before creating your account.");
+    termsCheckbox?.focus();
+    return;
+  }
+
+  const { data, error } = await db.auth.signUp({
+          
+            email,
+            password,
+            options: {
+              data: {
+  display_name: name,
+  privacy_policy_accepted: true,
+  terms_accepted: true
+},
+              emailRedirectTo: window.location.origin + window.location.pathname
+            }
+          });
+          if (error) throw error;
+          showMessage(data.session
+            ? "Account created successfully!"
+            : "Account created! Check your email to confirm your account, then log in.");
+        }
+      } catch (error) {
+        showMessage(error.message || "Authentication failed. Please try again.");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    document.getElementById("googleButton").addEventListener("click", async () => {
+      showMessage("Connecting to Google...");
+      try {
+        const { error } = await db.auth.signInWithOAuth({
+          provider: "google",
+          options: { redirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) throw error;
+      } catch (error) {
+        showMessage(error.message || "Google sign-in failed. Please try again.");
+      }
+    });
+    document.getElementById("forgotPasswordButton").addEventListener("click", async (event) => {
+  event.preventDefault();
+
+  const emailInput = document.getElementById("email");
+  const email = emailInput.value.trim();
+
+  if (!email || !emailInput.checkValidity()) {
+    showMessage("Please enter your valid email address first.");
+    emailInput.focus();
+    return;
+  }
+
+  showMessage("Sending password recovery email...");
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+
+    if (error) throw error;
+
+    showMessage("If an account exists with this email, a password recovery link will be sent. Please check your inbox.");
+  } catch (error) {
+    showMessage(error.message || "Could not send password recovery email. Please try again.");
+  }
+});
+
+    async function loadDashboard(user) {
+      if (!user?.id) return;
+      document.getElementById("welcomeSection").classList.add("hidden");
+      dashboardUserId = user.id;
+      authSection.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      dashboardMessage.textContent = "Loading your account...";
+      document.getElementById("welcome").textContent = "Hello, " + (user.user_metadata?.display_name || user.email || "Member");
+
+      const { data: profile, error: profileError } = await db
+        .from("profiles").select("id, display_name").eq("id", user.id).maybeSingle();
+      if (profileError) {
+        dashboardMessage.textContent = "Could not load your profile: " + profileError.message;
+        return;
+      }
+
+      if (!profile) {
+        const { error } = await db.from("profiles").insert({
+          id: user.id,
+          display_name: user.user_metadata?.display_name || ""
+        });
+        if (error) {
+          dashboardMessage.textContent = "Profile setup issue: " + error.message;
+          return;
+        }
+      }
+
+      const [{ data: entries, error: pointsError }, { data: activity, error: activityError }] = await Promise.all([
+        db.from("points_ledger").select("points").eq("user_id", user.id),
+        db.from("sharing_activity").select("provider, verified, created_at").eq("user_id", user.id).order("created_at", { ascending: false })
+      ]);
+
+      if (pointsError) {
+        dashboardMessage.textContent = "Could not load points: " + pointsError.message;
+        return;
+      }
+
+      const total = (entries || []).reduce((sum, item) => sum + Number(item.points || 0), 0);
+      document.getElementById("points").textContent = String(total);
+      document.getElementById("rewardPoints").textContent = String(total);
+
+      const activityList = document.getElementById("memberActivity");
+      if (activityError) {
+        activityList.textContent = "Unable to load activity history.";
+      } else if (!activity?.length) {
+        activityList.textContent = "No recorded activity yet.";
+      } else {
+        activityList.innerHTML = activity.map(item =>
+          `<p>${escapeText(item.provider || "Platform activity")} — ${item.verified ? "Verified" : "Not verified"} — ${escapeText(new Date(item.created_at).toLocaleString())}</p>`
+        ).join("");
+      }
+            const { data: promotionRequests, error: promotionError } = await db
+        .from("business_promotion_requests")
+        .select("business_name, category, promotion_goal, description, product_service_name, product_service_details, product_benefits, target_audience, business_location, promotion_offer, promotional_message, status, admin_note, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false });
+
+      const promotionList = document.getElementById("myPromotionRequests");
+
+      if (promotionError) {
+        promotionList.textContent = "Unable to load your promotion requests.";
+      } else if (!promotionRequests?.length) {
+        promotionList.textContent = "You have not submitted any business promotion requests yet.";
+      } else {
+        promotionList.innerHTML = promotionRequests.map(item => `
+          <div class="member-card">
+            <h4>${escapeText(item.business_name)}</h4>
+            <p>Category: ${escapeText(item.category)}</p>
+            <p>Promotion goal: ${escapeText(item.promotion_goal)}</p>
+            <p>Description: ${escapeText(item.description)}</p>
+            <p>Product or Service: ${escapeText(item.product_service_name || "Not provided")}</p>
+<p>Product Details: ${escapeText(item.product_service_details || "Not provided")}</p>
+<p>Customer Benefits: ${escapeText(item.product_benefits || "Not provided")}</p>
+<p>Target Audience: ${escapeText(item.target_audience || "Not provided")}</p>
+<p>Business Location: ${escapeText(item.business_location || "Not provided")}</p>
+<p>Special Offer: ${escapeText(item.promotion_offer || "None provided")}</p>
+<p>Advertising Message: ${escapeText(item.promotional_message || "Not provided")}</p>
+          
+
+
+
+
+
+
+            <p>Status: ${escapeText(item.status.replace("_", " "))}</p>
+            <p>Admin note: ${escapeText(item.admin_note || "No admin note yet.")}</p>
+            <p>Submitted: ${escapeText(new Date(item.created_at).toLocaleString())}</p>
+          </div>
+        `).join("");
+      }
+      dashboardMessage.textContent = "Your account is ready.";
+    }
+
+    async function checkSession() {
+      const { data, error } = await db.auth.getSession();
+      if (error) { showMessage(error.message); return; }
+      if (data.session) await loadDashboard(data.session.user);
+    }
+
+    db.auth.onAuthStateChange(async (event, session) => {
+      if (session) {
+                if (event === "PASSWORD_RECOVERY") {
+          welcomeSection.classList.add("hidden");
+          authSection.classList.add("hidden");
+          dashboard.classList.add("hidden");
+          document.getElementById("resetPasswordSection").classList.remove("hidden");
+          return;
+        }
+        if (dashboardUserId !== session.user.id) {
+          const { data: memberStatus, error: statusError } = await db
+            .from("member_status").select("status").eq("user_id", session.user.id).maybeSingle();
+          if (statusError) {
+            dashboardMessage.textContent = "Unable to verify account status. Please try again.";
+            return;
+          }
+          if (memberStatus?.status === "suspended") {
+            await db.auth.signOut();
+            showMessage("Your account has been suspended. Please contact the administrator.");
+            return;
+          }
+          await loadDashboard(session.user);
+        }
+      } else if (event === "SIGNED_OUT") {
+        dashboardUserId = null;
+        dashboard.classList.add("hidden");
+        authSection.classList.remove("hidden");
+        setLoginMode(true);
+      }
+    });
+    document.getElementById("saveNewPasswordButton").addEventListener("click", async () => {
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmNewPassword").value;
+  const message = document.getElementById("resetPasswordMessage");
+  const button = document.getElementById("saveNewPasswordButton");
+
+  if (newPassword.length < 6) {
+    message.textContent = "Password must contain at least 6 characters.";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    message.textContent = "Your passwords do not match. Please try again.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Updating your password...";
+
+  try {
+    const { error } = await db.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+    document.getElementById("resetPasswordSection").classList.add("hidden");
+
+    await db.auth.signOut();
+
+    authSection.classList.remove("hidden");
+    setLoginMode(true);
+
+    showMessage("Your password has been updated successfully. Please log in with your new password.");
+
+  } catch (error) {
+    message.textContent = error.message || "Password update failed. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      dashboardMessage.textContent = "Logging out...";
+      const { error } = await db.auth.signOut();
+      if (error) dashboardMessage.textContent = error.message;
+    });
+    document.getElementById("businessPromotionForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("submitPromotionButton");
+  const message = document.getElementById("promotionMessage");
+
+  button.disabled = true;
+  message.textContent = "Submitting your business for review...";
+
+  try {
+    const { data: { user }, error: userError } = await db.auth.getUser();
+
+    if (userError) throw userError;
+    if (!user) throw new Error("Please log in before submitting.");
+
+    const { error } = await db
+      .from("business_promotion_requests")
+      .insert({
+        user_id: user.id,
+        business_name: document.getElementById("promotionBusinessName").value.trim(),
+        category: document.getElementById("promotionCategory").value,
+        
+description: document.getElementById("promotionDescription").value.trim(),
+product_service_name: document.getElementById("promotionProductName").value.trim(),
+product_service_details: document.getElementById("promotionProductDetails").value.trim(),
+product_benefits: document.getElementById("promotionBenefits").value.trim() || null,
+target_audience: document.getElementById("promotionAudience").value.trim() || null,
+business_location: document.getElementById("promotionLocation").value.trim() || null,
+promotion_offer: document.getElementById("promotionOffer").value.trim() || null,
+promotional_message: document.getElementById("promotionMessage").value.trim(),
+promotion_goal: document.getElementById("promotionGoal").value,
+
+     
+        website_url: document.getElementById("promotionWebsite").value.trim() || null,
+        contact_email: document.getElementById("promotionEmail").value.trim() || null,
+        contact_phone: document.getElementById("promotionPhone").value.trim() || null
+      });
+
+    if (error) throw error;
+
+    document.getElementById("businessPromotionForm").reset();
+    await loadDashboard(user);
+    message.textContent = "Your business promotion request has been submitted successfully. It is now pending review.";
+
+  } catch (error) {
+    message.textContent = error.message || "Submission failed. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+    async function loadAdminPanel() {
+      const panel = document.getElementById("adminPanel");
+      const status = document.getElementById("adminStatus");
+      try {
+        const { data: isAdmin, error: adminError } = await db.rpc("is_admin");
+        if (adminError || !isAdmin) {
+          status.textContent = "Administrator access only.";
+          return;
+        }
+
+        panel.style.display = "block";
+        status.textContent = "Administrator access verified.";
+        console.log("Admin verification:", isAdmin);
+console.log("Logged-in user:", (await db.auth.getUser()).data.user?.email);
+        
+
+const [profilesResult, pointsResult, activityResult, statusesResult, transactionsResult, expensesResult, policyResult, promotionRequestsResult] = await Promise.all([
+  db.from("profiles").select("id, display_name, created_at"),
+  db.from("points_ledger").select("user_id, points"),
+  db.from("sharing_activity").select("user_id, provider, verified, created_at").order("created_at", { ascending: false }),
+  db.from("member_status").select("user_id, status, admin_note, updated_at"),
+  db.from("transactions").select("id, user_id, transaction_type, amount, currency, status, reference, created_at, verified_at"),
+  db.from("expenses").select("id, description, category, amount, currency, expense_date, created_at").order("expense_date", { ascending: false }),
+  db.from("policy_acceptances").select("user_id, privacy_policy_accepted, terms_accepted, accepted_at"),
+  db.from("business_promotion_requests").select("*").order("created_at", { ascending: false })
+   ]); 
+
+
+  
+  
+  
+  
+  
+  
+
+
+  
+  
+  
+  
+  
+
+
+          
+          
+          
+          
+        
+
+        if ([profilesResult, pointsResult, activityResult, statusesResult, transactionsResult, expensesResult, policyResult, promotionRequestsResult].some(result => result.error)) {
+  status.textContent = "Some dashboard data could not load. Check database permissions.";
+  console.error("Dashboard database errors:", {
+    profiles: profilesResult.error,
+    points: pointsResult.error,
+    activities: activityResult.error,
+    statuses: statusesResult.error,
+    transactions: transactionsResult.error,
+    expenses: expensesResult.error,
+    policies: policyResult.error,
+    promotionRequests: promotionRequestsResult.error
+  });
+  return;
+}
+  
+  
+    
+    
+    
+    
+    
+    
+    
+  
+  
+
+  
+  
+    
+    
+    
+    
+    
+    
+  
+  
+
+          
+          
+        
+
+        const profiles = profilesResult.data || [];
+        const points = pointsResult.data || [];
+        const activities = activityResult.data || [];
+        const memberStatuses = statusesResult.data || [];
+        const transactions = transactionsResult.data || [];
+        const expenses = expensesResult.data || [];
+        const policyAcceptances = policyResult.data || [];
+        const promotionRequests = promotionRequestsResult.data || [];
+        const acceptanceByUser = new Map(
+  policyAcceptances.map(item => [item.user_id, item])
+);
+
+const acceptedMembers = profiles.filter(profile => {
+  const record = acceptanceByUser.get(profile.id);
+  return record?.privacy_policy_accepted === true &&
+         record?.terms_accepted === true;
+});
+
+const pendingMembers = profiles.filter(profile => {
+  const record = acceptanceByUser.get(profile.id);
+  return !record ||
+         record.privacy_policy_accepted !== true ||
+         record.terms_accepted !== true;
+});
+
+document.getElementById("policyAcceptanceSummary").innerHTML = `
+  <div class="member-card">
+    <h3>Total Members</h3>
+    <h2>${profiles.length}</h2>
+  </div>
+  <div class="member-card">
+    <h3>Accepted Both Policies</h3>
+    <h2>${acceptedMembers.length}</h2>
+  </div>
+  <div class="member-card">
+    <h3>Not Yet Recorded</h3>
+    <h2>${pendingMembers.length}</h2>
+  </div>
+`;
+
+document.getElementById("policyAcceptanceRecords").innerHTML =
+  profiles.length === 0
+    ? "<p>No member profiles found.</p>"
+    : profiles.map(profile => {
+        const record = acceptanceByUser.get(profile.id);
+        const accepted = record?.privacy_policy_accepted === true &&
+                         record?.terms_accepted === true;
+
+        return `
+          <div class="member-card">
+            <p><strong>${escapeText(profile.display_name || "Unnamed member")}</strong></p>
+            <p>Account ID: ${escapeText(profile.id)}</p>
+            <p>Status: ${accepted ? "Accepted both policies" : "Not yet recorded"}</p>
+            <p>Accepted at: ${
+              accepted && record.accepted_at
+                ? escapeText(new Date(record.accepted_at).toLocaleString())
+                : "Not recorded"
+            }</p>
+          </div>
+        `;
+      }).join("");
+        document.getElementById("adminPromotionRequests").innerHTML =
+  promotionRequests.length === 0
+    ? "<p>No business promotion requests have been submitted yet.</p>"
+    : promotionRequests.map(item => `
+        <div class="member-card">
+          <h3>${escapeText(item.business_name)}</h3>
+
+          <p>Category: ${escapeText(item.category)}</p>
+          <p>Member Account ID: ${escapeText(item.user_id)}</p>
+          <p>Description: ${escapeText(item.description)}</p>
+          <p>Promotion Goal: ${escapeText(item.promotion_goal)}</p>
+
+          <p>Website or Social Link: ${escapeText(item.website_url || "Not provided")}</p>
+          <p>Contact Email: ${escapeText(item.contact_email || "Not provided")}</p>
+          <p>Contact Phone: ${escapeText(item.contact_phone || "Not provided")}</p>
+
+          
+          <p><strong>Current Status:</strong> ${escapeText(item.status.replace(/_/g, " "))}</p>
+
+<label>Update Request Status</label>
+<select data-promotion-status="${escapeText(item.id)}">
+  <option value="pending" ${item.status === "pending" ? "selected" : ""}>Pending</option>
+  <option value="under_review" ${item.status === "under_review" ? "selected" : ""}>Under Review</option>
+  <option value="approved" ${item.status === "approved" ? "selected" : ""}>Approved</option>
+  <option value="rejected" ${item.status === "rejected" ? "selected" : ""}>Rejected</option>
+  <option value="completed" ${item.status === "completed" ? "selected" : ""}>Completed</option>
+</select>
+
+<label>Administrator Note</label>
+<textarea data-promotion-note="${escapeText(item.id)}" placeholder="Write an update for this member">${escapeText(item.admin_note || "")}</textarea>
+
+<button type="button" data-save-promotion="${escapeText(item.id)}">Save Changes</button>
+          <p>Submitted: ${escapeText(new Date(item.created_at).toLocaleString())}</p>
+        </div>
+      `).join("");
+const expenseTotals = {};
+
+expenses.forEach(item => {
+  const currency = item.currency || "NGN";
+  expenseTotals[currency] = (expenseTotals[currency] || 0) + Number(item.amount || 0);
+});
+
+document.getElementById("expenseSummary").innerHTML =
+  Object.keys(expenseTotals).length === 0
+    ? "<p>No expenses recorded yet.</p>"
+    : Object.entries(expenseTotals).map(([currency, amount]) => `
+        <div class="member-card">
+          <p><strong>Total ${currency} Expenses</strong></p>
+          <h3>${currency} ${amount.toLocaleString()}</h3>
+        </div>
+      `).join("");
+
+const escapeExpenseText = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[char]));
+
+document.getElementById("expenseHistory").innerHTML =
+  expenses.length === 0
+    ? "<p>No expense records yet.</p>"
+    : expenses.map(item => `
+        <div class="member-card">
+          <p><strong>${escapeExpenseText(item.description)}</strong></p>
+          <p>Category: ${escapeExpenseText(item.category)}</p>
+          <p>Amount: ${escapeExpenseText(item.currency)} ${Number(item.amount).toLocaleString()}</p>
+          <p>Date: ${escapeExpenseText(item.expense_date)}</p>
+        </div>
+      `).join("");
+        
+document.getElementById("saveExpenseButton").addEventListener("click", async () => {
+  const description = document.getElementById("expenseDescription").value.trim();
+  const category = document.getElementById("expenseCategory").value;
+  const amount = Number(document.getElementById("expenseAmount").value);
+  const currency = document.getElementById("expenseCurrency").value;
+  const expenseDate = document.getElementById("expenseDate").value;
+
+  const message = document.getElementById("expenseMessage");
+  const button = document.getElementById("saveExpenseButton");
+
+  if (!description || !category || !amount || amount <= 0) {
+    message.textContent = "Please enter a description, category and valid amount.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Saving expense...";
+
+  const { error } = await db.from("expenses").insert({
+    description,
+    category,
+    amount,
+    currency,
+    expense_date: expenseDate || new Date().toISOString().slice(0, 10)
+  });
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = "Could not save expense: " + error.message;
+    return;
+  }
+
+  
+const { data: updatedExpenses, error: refreshError } = await db
+  .from("expenses")
+  .select("id, description, category, amount, currency, expense_date, created_at")
+  .order("expense_date", { ascending: false });
+
+if (refreshError) {
+  message.textContent = "Expense saved, but the history could not refresh: " + refreshError.message;
+  return;
+}
+
+expenses.splice(0, expenses.length, ...(updatedExpenses || []));
+
+const updatedTotals = {};
+
+expenses.forEach(item => {
+  const currency = item.currency || "NGN";
+  updatedTotals[currency] = (updatedTotals[currency] || 0) + Number(item.amount || 0);
+});
+
+document.getElementById("expenseSummary").innerHTML =
+  Object.keys(updatedTotals).length === 0
+    ? "<p>No expenses recorded yet.</p>"
+    : Object.entries(updatedTotals).map(([currency, amount]) => `
+        <div class="member-card">
+          <p><strong>Total ${currency} Expenses</strong></p>
+          <h3>${currency} ${amount.toLocaleString()}</h3>
+        </div>
+      `).join("");
+
+document.getElementById("expenseHistory").innerHTML =
+  expenses.length === 0
+    ? "<p>No expense records yet.</p>"
+    : expenses.map(item => `
+        <div class="member-card">
+          <p><strong>${escapeExpenseText(item.description)}</strong></p>
+          <p>Category: ${escapeExpenseText(item.category)}</p>
+          <p>Amount: ${escapeExpenseText(item.currency)} ${Number(item.amount).toLocaleString()}</p>
+          <p>Date: ${escapeExpenseText(item.expense_date)}</p>
+        </div>
+      `).join("");
+
+message.textContent = "Expense saved successfully. Summary and history updated.";
+
+
+  document.getElementById("expenseDescription").value = "";
+  document.getElementById("expenseCategory").value = "";
+  document.getElementById("expenseAmount").value = "";
+  document.getElementById("expenseDate").value = "";
+});
+
+
+        const totalPoints = points.reduce((sum, item) => sum + Number(item.points || 0), 0);
+        const verifiedTransactions = transactions.filter(item => item.status === "verified");
+        
+const financialCurrencies = ["NGN", "USD"];
+
+const formatFinancialAmount = (currency, amount) => {
+  const symbol = currency === "NGN" ? "₦" : "$";
+  return symbol + Number(amount || 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+};
+
+const financialTotals = {};
+
+financialCurrencies.forEach(currency => {
+  const revenue = verifiedTransactions
+    .filter(item => item.currency === currency)
+    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+  const expense = expenses
+    .filter(item => item.currency === currency)
+    .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+  financialTotals[currency] = {
+    revenue,
+    expense,
+    net: revenue - expense
+  };
+});
+
+function renderFinancialSummary(currency) {
+  const totals = financialTotals[currency];
+  const container = document.getElementById(
+    currency === "NGN" ? "profitLossNGN" : "profitLossUSD"
+  );
+
+  container.innerHTML = `
+    <div class="status-grid">
+      <div class="member-card">
+        <p>Total Verified Revenue</p>
+        <h3>${formatFinancialAmount(currency, totals.revenue)}</h3>
+      </div>
+      <div class="member-card">
+        <p>Total Expenses</p>
+        <h3>${formatFinancialAmount(currency, totals.expense)}</h3>
+      </div>
+      <div class="member-card">
+        <p>Net ${totals.net >= 0 ? "Profit" : "Loss"}</p>
+        <h3>${formatFinancialAmount(currency, Math.abs(totals.net))}</h3>
+      </div>
+    </div>
+  `;
+}
+
+financialCurrencies.forEach(renderFinancialSummary);
+
+const monthlyFinancials = {};
+
+verifiedTransactions.forEach(item => {
+  if (!financialCurrencies.includes(item.currency)) return;
+
+  const month = item.created_at?.slice(0, 7);
+  if (!month) return;
+
+  const key = `${month}-${item.currency}`;
+
+  if (!monthlyFinancials[key]) {
+    monthlyFinancials[key] = {
+      month,
+      currency: item.currency,
+      revenue: 0,
+      expense: 0
+    };
+  }
+
+  monthlyFinancials[key].revenue += Number(item.amount || 0);
+});
+
+expenses.forEach(item => {
+  if (!financialCurrencies.includes(item.currency)) return;
+
+  const month = item.expense_date?.slice(0, 7);
+  if (!month) return;
+
+  const key = `${month}-${item.currency}`;
+
+  if (!monthlyFinancials[key]) {
+    monthlyFinancials[key] = {
+      month,
+      currency: item.currency,
+      revenue: 0,
+      expense: 0
+    };
+  }
+
+  monthlyFinancials[key].expense += Number(item.amount || 0);
+});
+
+const monthlyRecords = Object.values(monthlyFinancials)
+  .sort((a, b) => b.month.localeCompare(a.month));
+
+document.getElementById("monthlyProfitLoss").innerHTML =
+  monthlyRecords.length === 0
+    ? "<p>No monthly financial records yet.</p>"
+    : monthlyRecords.map(item => {
+        const net = item.revenue - item.expense;
+
+        return `
+          <div class="member-card">
+            <h4>${item.month} — ${item.currency}</h4>
+            <p>Revenue: ${formatFinancialAmount(item.currency, item.revenue)}</p>
+            <p>Expenses: ${formatFinancialAmount(item.currency, item.expense)}</p>
+            <p>Net ${net >= 0 ? "Profit" : "Loss"}:
+              ${formatFinancialAmount(item.currency, Math.abs(net))}
+            </p>
+          </div>
+        `;
+      }).join("");
+
+const revenueGroups = {};
+
+verifiedTransactions.forEach(item => {
+  const type = item.transaction_type || "Other";
+  const currency = item.currency || "Unknown";
+  const key = `${type} - ${currency}`;
+
+  revenueGroups[key] = (revenueGroups[key] || 0) + Number(item.amount || 0);
+});
+
+document.getElementById("adminRevenueBreakdown").innerHTML =
+  Object.keys(revenueGroups).length === 0
+    ? "<p>No verified revenue records yet.</p>"
+    : Object.entries(revenueGroups).map(([type, amount]) => `
+        <div class="member-card">
+          <p><strong>${type}</strong></p>
+          <h3>${amount.toLocaleString()}</h3>
+        </div>
+      `).join("");
+
+
+const totalRevenue = verifiedTransactions.reduce(
+  (sum, item) => sum + Number(item.amount || 0),
+  0
+);
+document.getElementById("adminRevenue").innerHTML =
+  transactions.length === 0
+    ? "<p>No payment records yet.</p>"
+    : `<div class="status-grid">
+        ${transactions.map(item => `
+          <div class="member-card">
+            <p><strong>Type:</strong> ${item.transaction_type}</p>
+            <p><strong>Amount:</strong> ${item.currency} ${Number(item.amount).toLocaleString()}</p>
+            <p><strong>Status:</strong> ${item.status}</p>
+            <p><strong>Reference:</strong> ${item.reference || "Not provided"}</p>
+            <p><strong>Date:</strong> ${new Date(item.created_at).toLocaleString()}</p>
+          </div>
+        `).join("")}
+      </div>`;
+const pendingPayments = transactions.filter(item => item.status === "pending").length;
+        const today = new Date().toISOString().slice(0, 10);
+        const todayRevenue = verifiedTransactions
+  .filter(item => item.currency === "NGN" && item.created_at?.slice(0, 10) === today)
+  .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+const currentMonth = new Date().toISOString().slice(0, 7);
+
+const monthlyRevenue = verifiedTransactions
+  .filter(item => item.currency === "NGN" && item.created_at?.slice(0, 7) === currentMonth)
+  .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+const totalNairaRevenue = verifiedTransactions
+  .filter(item => item.currency === "NGN")
+  .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+        const todayRegistrations = profiles.filter(member => member.created_at?.slice(0, 10) === today).length;
+        const todayActivities = activities.filter(item => item.created_at?.slice(0, 10) === today);
+
+        document.getElementById("adminStats").innerHTML = `<div class="status-grid">
+  <p>Registered members: <strong>${profiles.length}</strong></p>
+  <p>Total points recorded: <strong>${totalPoints}</strong></p>
+  <p>Recent sharing records: <strong>${activities.length}</strong></p>
+  <p>Today's registrations: <strong>${todayRegistrations}</strong></p>
+  <p>Today's sharing records: <strong>${todayActivities.length}</strong></p>
+  <p>Verified activity today: <strong>${todayActivities.filter(item => item.verified).length}</strong></p>
+  <p>Total verified transactions: <strong>${verifiedTransactions.length}</strong></p>
+  <p>Pending payments: <strong>${pendingPayments}</strong></p>
+  <p>Total verified NGN revenue: <strong>₦${totalNairaRevenue.toLocaleString("en-NG", {minimumFractionDigits: 2})}</strong></p>
+  <p>Today's NGN revenue: <strong>₦${todayRevenue.toLocaleString("en-NG", {minimumFractionDigits: 2})}</strong></p>
+  <p>This month's NGN revenue: <strong>₦${monthlyRevenue.toLocaleString("en-NG", {minimumFractionDigits: 2})}</strong></p>
+</div>`;
+  
+  
+  
+  
+  
+  
+  
+  
+
+          
+          
+          
+          
+          
+        
+        
+
+        document.getElementById("adminMembers").innerHTML = profiles.length
+          ? profiles.map(member => {
+              const memberPoints = points.filter(point => point.user_id === member.id);
+              const memberStatus = memberStatuses.find(item => item.user_id === member.id);
+              const accountStatus = memberStatus?.status || "pending";
+              const totalMemberPoints = memberPoints.reduce((sum, point) => sum + Number(point.points || 0), 0);
+              const memberActivity = activities.filter(activity => activity.user_id === member.id);
+              return `<div class="member-card">
+                <strong>${escapeText(member.display_name || "Member")}</strong>
+                <details><summary>View Details</summary>
+                  <p>Account ID: ${escapeText(member.id)}</p>
+                  <p>Joined: ${escapeText(member.created_at || "Unknown")}</p>
+                  <p>Total points: ${totalMemberPoints}</p>
+                  <p>Account status: ${escapeText(accountStatus)}</p>
+                  <label for="status-${escapeText(member.id)}">Change account status:</label>
+                  <select id="status-${escapeText(member.id)}">
+                    <option value="active" ${accountStatus === "active" ? "selected" : ""}>Active</option>
+                    <option value="suspended" ${accountStatus === "suspended" ? "selected" : ""}>Suspended</option>
+                    <option value="pending" ${accountStatus === "pending" ? "selected" : ""}>Pending</option>
+                  </select>
+                  <label for="note-${escapeText(member.id)}">Admin note:</label>
+                  <textarea id="note-${escapeText(member.id)}">${escapeText(memberStatus?.admin_note || "")}</textarea>
+                  <button type="button" onclick="updateMemberStatus(${JSON.stringify(member.id)})">Save Status</button>
+                  <p>Sharing records: ${memberActivity.length}</p>
+                </details>
+              </div>`;
+            }).join("")
+          : "<p>No member profiles found yet.</p>";
+
+        document.getElementById("memberActivityReport").innerHTML = profiles.length
+          ? profiles.map(member => {
+              const memberPoints = points.filter(point => point.user_id === member.id).reduce((sum, point) => sum + Number(point.points || 0), 0);
+              const memberRecords = activities.filter(activity => activity.user_id === member.id);
+              const latestStatus = memberRecords.length ? (memberRecords[0].verified ? "Verified" : "Not verified") : "No recent record";
+              return `<div class="report-card">
+                <strong>${escapeText(member.display_name || "Member")}</strong>
+                <p>Joined: ${escapeText(member.created_at || "Unknown")}</p>
+                <p>Recorded points: ${memberPoints}</p>
+                <p>Sharing records: ${memberRecords.length}</p>
+                <p>Verified records: ${memberRecords.filter(activity => activity.verified).length}</p>
+                <p>Latest status: ${escapeText(latestStatus)}</p>
+              </div>`;
+            }).join("")
+          : "<p>No member activity found.</p>";
+
+        document.getElementById("adminActivity").innerHTML = activities.length
+          ? activities.map(item => `<p>Provider: ${escapeText(item.provider || "Not set")} — Verified: ${item.verified ? "Yes" : "No"} — Date: ${escapeText(item.created_at || "")}</p>`).join("")
+          : "<p>No sharing activity recorded yet.</p>";
+
+        document.getElementById("memberSearch").addEventListener("input", function () {
+          const term = this.value.toLowerCase().trim();
+          document.querySelectorAll("#adminMembers > div").forEach(card => {
+            card.style.display = card.textContent.toLowerCase().includes(term) ? "block" : "none";
+          });
+        });
+      } catch (error) {
+        console.error(error);
+        status.textContent = "Could not load the admin dashboard. Please check your connection.";
+      }
+    }
+
+    window.updateMemberStatus = async function(memberId) {
+      const statusSelect = document.getElementById(`status-${memberId}`);
+      const noteElement = document.getElementById(`note-${memberId}`);
+      const newStatus = statusSelect?.value;
+      if (!["active", "suspended", "pending"].includes(newStatus)) {
+        alert("Invalid account status.");
+        return;
+      }
+      if (!confirm(`Change this member's status to ${newStatus}?`)) return;
+
+      const { data: isAdmin, error: adminError } = await db.rpc("is_admin");
+      if (adminError || !isAdmin) { alert("Admin permission required."); return; }
+
+      const { error } = await db.from("member_status").upsert({
+        user_id: memberId,
+        status: newStatus,
+        admin_note: noteElement?.value.trim() || "",
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+
+      if (error) { alert("Could not update status: " + error.message); return; }
+      alert("Member status updated successfully.");
+      window.location.reload();
+    };
+    document.getElementById("adminPromotionRequests").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-save-promotion]");
+  if (!button) return;
+
+  const requestId = button.getAttribute("data-save-promotion");
+  const statusSelect = document.querySelector(`[data-promotion-status="${requestId}"]`);
+  const noteInput = document.querySelector(`[data-promotion-note="${requestId}"]`);
+
+  if (!statusSelect || !noteInput) {
+    alert("Promotion request details could not be found.");
+    return;
+  }
+
+  if (!confirm("Save these business promotion changes?")) return;
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const { data: isAdmin, error: adminError } = await db.rpc("is_admin");
+
+    if (adminError || !isAdmin) {
+      throw new Error("Administrator permission required.");
+    }
+
+    const { error } = await db
+      .from("business_promotion_requests")
+      .update({
+        status: statusSelect.value,
+        admin_note: noteInput.value.trim(),
+        updated_at: new Date().toISOString()
+      })
+      .eq("id", requestId);
+
+    if (error) throw error;
+
+    alert("Business promotion request updated successfully.");
+    await loadAdminPanel();
+
+  } catch (error) {
+    alert("Could not update promotion request: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Save Changes";
+  }
+});
+    checkSession();
+    loadAdminPanel();
+  </script>
+</body>
+</html>
