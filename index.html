@@ -1105,7 +1105,7 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
     document.getElementById("switchMode").addEventListener("click", toggleSwitchMode);
     document.getElementById("switchMode").addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
-        event.prevent.preventDefault();
+        event.preventDefault();
         toggleSwitchMode();
       }
     });
