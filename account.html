@@ -63,5 +63,61 @@ Loading your account information...
 </div>
 
 </div>
+  <script>
+const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadAccountInformation() {
+  const message = document.getElementById("accountMessage");
+
+  try {
+    const { data: { user }, error: authError } =
+      await db.auth.getUser();
+
+    if (authError) throw authError;
+
+    if (!user) {
+      window.location.href = "index.html";
+      return;
+    }
+
+    const { data: profile, error: profileError } = await db
+      .from("profiles")
+      .select("display_name")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    document.getElementById("accountName").textContent =
+      profile?.display_name || "Not provided";
+
+    document.getElementById("accountEmail").textContent =
+      user.email || "Not available";
+
+    document.getElementById("accountID").textContent =
+      user.id;
+
+    document.getElementById("accountDate").textContent =
+      user.created_at
+        ? new Date(user.created_at).toLocaleDateString()
+        : "Not available";
+
+    message.textContent =
+      "Your account information has loaded successfully.";
+
+  } catch (error) {
+    message.textContent =
+      "Unable to load account information: " + error.message;
+  }
+}
+
+loadAccountInformation();
+</script>
 </body>
 </html>
