@@ -132,7 +132,23 @@ async function loadMemberOverview() {
   }
 }
 
-loadMemberOverview();    
+loadMemberOverview();  
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  const button = document.getElementById("logoutButton");
+  button.disabled = true;
+  button.textContent = "Logging out...";
+
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    button.disabled = false;
+    button.textContent = "Log Out";
+    document.getElementById("overviewMessage").textContent = error.message;
+    return;
+  }
+
+  window.location.href = "index.html";
+});    
 </script>
 </body>
 </html>
