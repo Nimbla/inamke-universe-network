@@ -1248,45 +1248,7 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
           `<p>${escapeText(item.provider || "Platform activity")} — ${item.verified ? "Verified" : "Not verified"} — ${escapeText(new Date(item.created_at).toLocaleString())}</p>`
         ).join("");
       }
-            const { data: promotionRequests, error: promotionError } = await db
-        .from("business_promotion_requests")
-        .select("business_name, category, promotion_goal, description, product_service_name, product_service_details, product_benefits, target_audience, business_location, promotion_offer, promotional_message, status, admin_note, created_at")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-
-      const promotionList = document.getElementById("myPromotionRequests");
-
-      if (promotionError) {
-        promotionList.textContent = "Unable to load your promotion requests.";
-      } else if (!promotionRequests?.length) {
-        promotionList.textContent = "You have not submitted any business promotion requests yet.";
-      } else {
-        promotionList.innerHTML = promotionRequests.map(item => `
-          <div class="member-card">
-            <h4>${escapeText(item.business_name)}</h4>
-            <p>Category: ${escapeText(item.category)}</p>
-            <p>Promotion goal: ${escapeText(item.promotion_goal)}</p>
-            <p>Description: ${escapeText(item.description)}</p>
-            <p>Product or Service: ${escapeText(item.product_service_name || "Not provided")}</p>
-<p>Product Details: ${escapeText(item.product_service_details || "Not provided")}</p>
-<p>Customer Benefits: ${escapeText(item.product_benefits || "Not provided")}</p>
-<p>Target Audience: ${escapeText(item.target_audience || "Not provided")}</p>
-<p>Business Location: ${escapeText(item.business_location || "Not provided")}</p>
-<p>Special Offer: ${escapeText(item.promotion_offer || "None provided")}</p>
-<p>Advertising Message: ${escapeText(item.promotional_message || "Not provided")}</p>
-          
-
-
-
-
-
-
-            <p>Status: ${escapeText(item.status.replace("_", " "))}</p>
-            <p>Admin note: ${escapeText(item.admin_note || "No admin note yet.")}</p>
-            <p>Submitted: ${escapeText(new Date(item.created_at).toLocaleString())}</p>
-          </div>
-        `).join("");
-      }
+      
       dashboardMessage.textContent = "Your account is ready.";
     }
 
