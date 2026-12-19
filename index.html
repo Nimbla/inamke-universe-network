@@ -1055,12 +1055,12 @@ if (pointsError) {
   return;
 }
 
+
 const total = (entries || []).reduce((sum, item) => sum + Number(item.points || 0), 0);
 
-      }
-      
-      dashboardMessage.textContent = "Your account is ready.";
-    }
+dashboardMessage.textContent = "Your account is ready.";
+}
+
 
     async function checkSession() {
       const { data, error } = await db.auth.getSession();
