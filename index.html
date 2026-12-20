@@ -1040,7 +1040,8 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
       }
     });
 
-    document.getElementById("googleButton").addEventListener("click", async () => {
+    
+document.getElementById("googleButton").addEventListener("click", async () => {
   const termsAgreement = document.getElementById("termsAgreement");
 
   if (!termsAgreement || !termsAgreement.checked) {
@@ -1050,12 +1051,24 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
 
   showMessage("Connecting to Google...");
 
-  localStorage.setItem("zunivra_policy_acceptance_pending", "true");
+  try {
+    localStorage.setItem("zunivra_policy_acceptance_pending", "true");
+
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
 
   } catch (error) {
+    localStorage.removeItem("zunivra_policy_acceptance_pending");
     showMessage(error.message || "Google sign-in failed. Please try again.");
   }
 });
+
     document.getElementById("forgotPasswordButton").addEventListener("click", async (event) => {
   event.preventDefault();
 
