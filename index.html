@@ -1060,10 +1060,42 @@ dashboardMessage.textContent = "Your account is ready.";
 
 
     async function checkSession() {
-      const { data, error } = await db.auth.getSession();
-      if (error) { showMessage(error.message); return; }
-      if (data.session) await loadDashboard(data.session.user);
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    const user = data.session.user;
+
+    const pendingAcceptance =
+      localStorage.getItem("zunivra_policy_acceptance_pending");
+
+    if (pendingAcceptance === "true") {
+      const { error: acceptanceError } = await db
+        .from("policy_acceptances")
+        .upsert({
+          user_id: user.id,
+          privacy_policy_accepted: true,
+          terms_accepted: true,
+          accepted_at: new Date().toISOString()
+        }, {
+          onConflict: "user_id"
+        });
+
+      if (acceptanceError) {
+        showMessage("We couldn't save your policy acceptance. Please contact support.");
+        return;
+      }
+
+      localStorage.removeItem("zunivra_policy_acceptance_pending");
     }
+
+    await loadDashboard(user);
+  }
+}
 
     db.auth.onAuthStateChange(async (event, session) => {
       if (session) {
