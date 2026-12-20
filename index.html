@@ -438,8 +438,21 @@ a {
 <button id="togglePasswordButton" type="button" class="secondary">
   Show Password
 </button>
-        <button id="submitButton" type="submit">Create Account</button>
-      </form>
+
+<div id="termsAgreementContainer">
+  <p><strong>Required: Please read before creating your account.</strong></p>
+
+  <label>
+    <input type="checkbox" id="termsAgreement" required>
+    I confirm that I have read and agree to the
+    <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+    and
+    <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>.
+  </label>
+</div>
+
+<button id="submitButton" type="submit">Create Account</button>
+</form>
 <div id="termsAgreementContainer">
   <p><strong>Required: Please read before creating your account.</strong></p>
   <label>
