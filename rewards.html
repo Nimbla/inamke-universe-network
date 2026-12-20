@@ -4,59 +4,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Rewards | Inamke Universe Network</title>
+<title>Rewards | ZUNIVRA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 20px;
-  background: #081321;
-  color: #fff;
+  background: #071321;
+  color: #f5f7fb;
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 850px;
-  margin: auto;
+
+.layout {
+  display: flex;
+  min-height: 100vh;
 }
-.header, .card {
-  background: #14243a;
+
+.sidebar {
+  width: 245px;
+  background: #0c1b2d;
+  border-right: 1px solid rgba(212,175,55,.2);
+  padding: 28px 18px;
+  flex-shrink: 0;
+}
+
+.brand {
+  color: #d4af37;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 5px 10px 35px;
+}
+
+.nav-label {
+  color: #718198;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 25px 10px 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  color: #c5d0df;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(212,175,55,.13);
+  color: #e6c45b;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar p {
+  color: #9aa9bd;
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.profile {
+  color: #e6c45b;
   border: 1px solid rgba(212,175,55,.3);
-  border-radius: 15px;
-  padding: 22px;
-  margin-bottom: 18px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 13px;
 }
-h1, h2 { color: #d4af37; }
-.small { color: #b7c3d4; font-size: 13px; }
-a { color: #d4af37; text-decoration: none; }
+
+.hero {
+  padding: 35px;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 18px;
+  background: linear-gradient(120deg,#142b45,#0b192b 75%);
+  margin-bottom: 25px;
+}
+
+.hero .eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  color: #f1d477;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #b9c6d6;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.section-title {
+  color: #f1d477;
+  margin: 30px 0 17px;
+  font-size: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #112238;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 15px;
+  padding: 23px;
+}
+
+.card h2,
+.card h3 {
+  color: #e8c65d;
+  margin-top: 0;
+}
+
+.points-card {
+  background: linear-gradient(135deg,#183653,#102238);
+}
+
+.points-number {
+  color: #f5d879;
+  font-size: 42px;
+  font-weight: bold;
+  margin: 15px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  color: #94a6bd;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.status {
+  display: inline-block;
+  color: #e8c65d;
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.25);
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.info-card {
+  margin-top: 18px;
+}
+
+.footer {
+  color: #718198;
+  text-align: center;
+  font-size: 12px;
+  margin-top: 35px;
+  padding: 20px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid rgba(212,175,55,.2);
+  }
+
+  .brand {
+    margin: 5px 8px 15px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sidebar a {
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .main {
+    padding: 20px 15px;
+  }
+}
+
+@media(max-width:550px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .points-number {
+    font-size: 36px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+}
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-<div class="container">
 
-<div class="header">
-<p class="small">INAMKE UNIVERSE NETWORK</p>
-<h1>My Rewards</h1>
-<p>View your points and follow future reward updates.</p>
-<a href="index.html">← Back to Dashboard</a>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">ZUNIVRA</div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <nav>
+      <a href="overview.html">Dashboard</a>
+      <a href="account.html">My Account</a>
+      <a href="activities.html">Activities</a>
+      <a href="rewards.html" class="active">Rewards</a>
+      <a href="business-promotion.html">Business Promotion</a>
+      <a href="#">Connections</a>
+      <a href="#">Marketplace</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div>
+        <strong>Rewards Centre</strong>
+        <p>Your points and reward information</p>
+      </div>
+      <div class="profile">Member Area</div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">ZUNIVRA REWARDS</div>
+      <h1>Grow Your Points</h1>
+      <p>
+        Welcome to your rewards centre. Follow your recorded
+        platform points and stay informed about future reward
+        programme announcements.
+      </p>
+    </section>
+
+    <h2 class="section-title">Your Rewards Overview</h2>
+
+    <div class="cards">
+
+      <section class="card points-card">
+        <h3>Total Recorded Points</h3>
+        <div class="points-number" id="rewardPoints">Loading...</div>
+        <p class="small" id="rewardsMessage">
+          Loading your points balance...
+        </p>
+      </section>
+
+      <section class="card">
+        <h3>Reward Programme</h3>
+        <div class="status">Not Available Yet</div>
+        <p class="small">
+          Rewards and cash withdrawals are not currently available.
+          Official programme details will be announced when available.
+        </p>
+      </section>
+
+    </div>
+
+    <h2 class="section-title">Reward Information</h2>
+
+    <section class="card info-card">
+      <h3>How Your Points Work</h3>
+      <p class="small">
+        Points displayed here are calculated from entries recorded
+        in your ZUNIVRA points ledger.
+      </p>
+      <p class="small">
+        Points do not currently represent cash and cannot be
+        withdrawn or exchanged for money.
+      </p>
+      <p class="small">
+        Any future reward programme will operate under official
+        platform terms and conditions.
+      </p>
+    </section>
+
+    <div class="footer">
+      © 2026 ZUNIVRA. Connect. Grow. Prosper.
+    </div>
+
+  </main>
 </div>
 
-<div class="card">
-<h2>My Points</h2>
-<p>Total recorded points: <strong id="rewardPoints">Loading...</strong></p>
-<p class="small" id="rewardsMessage">Loading your points balance...</p>
-<p class="small">Points are recorded from eligible platform activities.</p>
-</div>
+<script>
+const SUPABASE_URL =
+  "https://dhyaqpiucpymbgbmparj.supabase.co";
 
-<div class="card">
-<h2>Reward Status</h2>
-<p>Rewards and cash withdrawals are not available yet.</p>
-<p class="small">Any future reward programme will be subject to official platform terms.</p>
-</div>
-
-</div>
-  <script>
-const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
+const SUPABASE_KEY =
+  "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -68,8 +352,10 @@ async function loadMemberRewards() {
   const pointsDisplay = document.getElementById("rewardPoints");
 
   try {
-    const { data: { user }, error: authError } =
-      await db.auth.getUser();
+    const {
+      data: { user },
+      error: authError
+    } = await db.auth.getUser();
 
     if (authError) throw authError;
 
@@ -86,20 +372,28 @@ async function loadMemberRewards() {
     if (pointsError) throw pointsError;
 
     const totalPoints = (entries || []).reduce(
-      (sum, item) => sum + Number(item.points || 0), 0
+      (sum, item) => sum + Number(item.points || 0),
+      0
     );
 
-    pointsDisplay.textContent = totalPoints;
-    message.textContent = "Your recorded points balance is up to date.";
+    pointsDisplay.textContent =
+      totalPoints.toLocaleString();
+
+    message.textContent =
+      "Your recorded points balance is up to date.";
 
   } catch (error) {
+    console.error("Rewards loading error:", error);
+
     message.textContent =
-      "Unable to load your reward points: " + error.message;
+      "Unable to load your reward points. Please try again.";
+
     pointsDisplay.textContent = "Unavailable";
   }
 }
 
 loadMemberRewards();
 </script>
+
 </body>
 </html>
