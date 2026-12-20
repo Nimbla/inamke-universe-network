@@ -4,124 +4,833 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Promotion | Inamke Universe Network</title>
+<title>Business Promotion | ZUNIVRA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 20px;
-  background: #081321;
-  color: #fff;
+  background: #071321;
+  color: #f5f7fb;
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 850px;
-  margin: auto;
+
+.layout {
+  display: flex;
+  min-height: 100vh;
 }
-.header, .card {
-  background: #14243a;
+
+.sidebar {
+  width: 245px;
+  background: #0c1b2d;
+  border-right: 1px solid rgba(212,175,55,.2);
+  padding: 28px 18px;
+  flex-shrink: 0;
+}
+
+.brand {
+  color: #d4af37;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 5px 10px 35px;
+}
+
+.nav-label {
+  color: #718198;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 25px 10px 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  color: #c5d0df;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(212,175,55,.13);
+  color: #e6c45b;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar p {
+  color: #9aa9bd;
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.profile {
+  color: #e6c45b;
   border: 1px solid rgba(212,175,55,.3);
-  border-radius: 15px;
-  padding: 22px;
-  margin-bottom: 18px;
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 13px;
 }
-h1, h2 { color: #d4af37; }
-.small { color: #b7c3d4; font-size: 13px; }
-a { color: #d4af37; text-decoration: none; }
+
+.hero {
+  padding: 35px;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 18px;
+  background: linear-gradient(120deg,#142b45,#0b192b 75%);
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  color: #f1d477;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #b9c6d6;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.section-title {
+  color: #f1d477;
+  font-size: 20px;
+  margin: 30px 0 17px;
+}
+
+.card {
+  background: #112238;
+  border: 1px solid rgba(212,175,55,.2);
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.card h2,
+.card h3 {
+  color: #e8c65d;
+  margin-top: 0;
+}
+
+.description {
+  color: #9eafc4;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  color: #cbd5e3;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 14px;
+  background: #09182a;
+  color: #fff;
+  border: 1px solid #30445c;
+  border-radius: 9px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #d4af37;
+}
+
+textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+select option {
+  background: #112238;
+  color: white;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(100deg,#b88c24,#f0d477);
+  color: #111827;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.submit-button:hover {
+  opacity: .9;
+}
+
+.submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 15px;
+  color: #e6c45b;
+}
+
+.request {
+  background: #0b1a2c;
+  border: 1px solid rgba(212,175,55,.18);
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 15px;
+}
+
+.request h3 {
+  margin: 0 0 10px;
+  color: #f0d477;
+}
+
+.request p {
+  color: #aebdd0;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: rgba(212,175,55,.12);
+  border: 1px solid rgba(212,175,55,.3);
+  color: #e8c65d;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.note {
+  border-left: 3px solid #d4af37;
+  padding: 10px 13px;
+  background: rgba(212,175,55,.07);
+  margin-top: 12px;
+}
+
+.small {
+  color: #91a3ba;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.footer {
+  text-align: center;
+  color: #718198;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid rgba(212,175,55,.2);
+  }
+
+  .brand {
+    margin: 5px 8px 15px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sidebar a {
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .main {
+    padding: 20px 15px;
+  }
+}
+
+@media(max-width:550px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 19px;
+  }
+}
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-<div class="container">
 
-<div class="header">
-<p class="small">INAMKE UNIVERSE NETWORK</p>
-<h1>Business Promotion</h1>
-<p>Promote your business or service through Inamke Universe Network.</p>
-<a href="index.html">← Back to Dashboard</a>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">ZUNIVRA</div>
+
+  <div class="nav-label">MAIN MENU</div>
+
+  <nav>
+    <a href="overview.html">Dashboard</a>
+    <a href="account.html">My Account</a>
+    <a href="activities.html">Activities</a>
+    <a href="rewards.html">Rewards</a>
+    <a href="business-promotion.html" class="active">Business Promotion</a>
+    <a href="#">Connections</a>
+    <a href="#">Marketplace</a>
+    <a href="support.html">Support</a>
+  </nav>
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <strong>Business Promotion</strong>
+      <p>Grow your business with ZUNIVRA</p>
+    </div>
+    <div class="profile">Member Area</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">ZUNIVRA BUSINESS SERVICES</div>
+    <h1>Promote Your Business</h1>
+    <p>
+      Introduce your business, products or services to a wider
+      audience. Submit your promotion request for administrative
+      review and consideration.
+    </p>
+  </section>
+
+  <h2 class="section-title">Submit a Promotion Request</h2>
+
+  <section class="card">
+
+    <h2>Business Information</h2>
+    <p class="description">
+      Tell us about your business and what you want to promote.
+      Please provide accurate information.
+    </p>
+
+    <form id="businessPromotionForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="promotionBusinessName">Business Name *</label>
+          <input type="text" id="promotionBusinessName"
+            placeholder="Enter business name" required>
+        </div>
+
+        <div class="field">
+          <label for="promotionCategory">Business Category *</label>
+          <select id="promotionCategory" required>
+            <option value="">Select category</option>
+            <option value="Technology">Technology</option>
+            <option value="Fashion">Fashion and Beauty</option>
+            <option value="Food">Food and Agriculture</option>
+            <option value="Education">Education</option>
+            <option value="Travel">Travel and Tourism</option>
+            <option value="Health">Health and Wellness</option>
+            <option value="Entertainment">Entertainment and Media</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="promotionDescription">Business Description *</label>
+          <textarea id="promotionDescription"
+            placeholder="Describe your business or service"
+            required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="promotionProductName">Product or Service Name *</label>
+          <input type="text" id="promotionProductName"
+            placeholder="Product or service name" required>
+        </div>
+
+        <div class="field">
+          <label for="promotionAudience">Target Customers</label>
+          <input type="text" id="promotionAudience"
+            placeholder="Who are your target customers?">
+        </div>
+
+        <div class="field full">
+          <label for="promotionProductDetails">Product or Service Details *</label>
+          <textarea id="promotionProductDetails"
+            placeholder="Describe what you want us to advertise"
+            required></textarea>
+        </div>
+
+        <div class="field full">
+          <label for="promotionBenefits">Customer Benefits</label>
+          <textarea id="promotionBenefits"
+            placeholder="What benefits will customers get? (Optional)"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="promotionLocation">Business Location</label>
+          <input type="text" id="promotionLocation"
+            placeholder="Location or service coverage">
+        </div>
+
+        <div class="field">
+          <label for="promotionOffer">Special Offer</label>
+          <input type="text" id="promotionOffer"
+            placeholder="Discount or special offer (Optional)">
+        </div>
+
+        <div class="field full">
+          <label for="promotionMessage">Advertisement Message *</label>
+          <textarea id="promotionMessage"
+            placeholder="What message should customers see?"
+            required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="promotionGoal">Promotion Goal *</label>
+          <select id="promotionGoal" required>
+            <option value="">Select promotion goal</option>
+            <option value="Brand Awareness">Brand Awareness</option>
+            <option value="Website Traffic">Website Traffic</option>
+            <option value="Product Sales">Product Sales</option>
+            <option value="Service Promotion">Service Promotion</option>
+            <option value="Audience Growth">Audience Growth</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="promotionWebsite">Website or Social Media Link</label>
+          <input type="url" id="promotionWebsite"
+            placeholder="https://example.com">
+        </div>
+
+        <div class="field">
+          <label for="promotionEmail">Business Contact Email</label>
+          <input type="email" id="promotionEmail"
+            placeholder="Business email">
+        </div>
+
+        <div class="field">
+          <label for="promotionPhone">Business Contact Phone</label>
+          <input type="tel" id="promotionPhone"
+            placeholder="Business phone number">
+        </div>
+
+      </div>
+
+      <button type="submit" id="submitPromotionButton"
+        class="submit-button">
+        Submit Business for Review
+      </button>
+
+    </form>
+
+    <p id="promotionStatusMessage" class="message" role="status"
+      aria-live="polite"></p>
+
+    <p class="small">
+      All requests are subject to administrative review.
+      Submission does not guarantee approval or publication.
+    </p>
+
+  </section>
+
+  <h2 class="section-title">My Promotion Requests</h2>
+
+  <section class="card">
+    <h2>Request History</h2>
+    <p class="description">
+      Follow the review status of your submitted business promotions.
+    </p>
+
+    <div id="myPromotionRequests">
+      Loading your promotion requests...
+    </div>
+  </section>
+
+  <div class="footer">
+    © 2026 ZUNIVRA. Connect. Grow. Prosper.
+  </div>
+
+</main>
 </div>
 
-<div class="card">
-<h2>Submit Your Business</h2>
+<script>
+const SUPABASE_URL =
+  "https://dhyaqpiucpymbgbmparj.supabase.co";
 
-<form id="businessPromotionForm">
+const SUPABASE_KEY =
+  "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
 
-<input type="text" id="promotionBusinessName"
-placeholder="Business name" required>
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-<select id="promotionCategory" required>
-<option value="">Select business category</option>
-<option value="Technology">Technology</option>
-<option value="Fashion">Fashion and Beauty</option>
-<option value="Food">Food and Agriculture</option>
-<option value="Education">Education</option>
-<option value="Travel">Travel and Tourism</option>
-<option value="Health">Health and Wellness</option>
-<option value="Entertainment">Entertainment and Media</option>
-<option value="Other">Other</option>
-</select>
+const promotionForm =
+  document.getElementById("businessPromotionForm");
 
-<textarea id="promotionDescription"
-placeholder="Describe your business or service" required></textarea>
+const submitButton =
+  document.getElementById("submitPromotionButton");
 
-<input type="text" id="promotionProductName"
-placeholder="Product or service name" required>
+const statusMessage =
+  document.getElementById("promotionStatusMessage");
 
-<textarea id="promotionProductDetails"
-placeholder="Describe the product or service you want us to advertise"
-required></textarea>
+const requestsContainer =
+  document.getElementById("myPromotionRequests");
 
-<textarea id="promotionBenefits"
-placeholder="What benefits will customers get? (Optional)"></textarea>
+let currentUser = null;
 
-<input type="text" id="promotionAudience"
-placeholder="Who are your target customers?">
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
 
-<input type="text" id="promotionLocation"
-placeholder="Business location or service coverage">
+function formatDate(value) {
+  if (!value) return "Date unavailable";
 
-<textarea id="promotionOffer"
-placeholder="Special offer, discount or promotion (Optional)"></textarea>
+  const date = new Date(value);
 
-<textarea id="promotionMessage"
-placeholder="What message should customers see in your advertisement?"
-required></textarea>
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
 
-<select id="promotionGoal" required>
-<option value="">What do you want to promote?</option>
-<option value="Brand Awareness">Brand Awareness</option>
-<option value="Website Traffic">Website Traffic</option>
-<option value="Product Sales">Product Sales</option>
-<option value="Service Promotion">Service Promotion</option>
-<option value="Audience Growth">Audience Growth</option>
-</select>
+  return date.toLocaleString();
+}
 
-<input type="url" id="promotionWebsite"
-placeholder="Website or social media link (optional)">
+function displayStatus(status) {
+  const labels = {
+    pending: "Pending",
+    under_review: "Under Review",
+    approved: "Approved",
+    rejected: "Rejected",
+    completed: "Completed"
+  };
 
-<input type="email" id="promotionEmail"
-placeholder="Business contact email (optional)">
+  return labels[status] || "Pending";
+}
 
-<input type="tel" id="promotionPhone"
-placeholder="Business contact phone (optional)">
+async function loadPromotionRequests(user) {
+  requestsContainer.textContent =
+    "Loading your promotion requests...";
 
-<button type="submit" id="submitPromotionButton">
-Submit Business for Review
-</button>
+  try {
+    const { data, error } = await db
+      .from("business_promotion_requests")
+      .select(`
+        business_name,
+        category,
+        promotion_goal,
+        description,
+        product_service_name,
+        product_service_details,
+        product_benefits,
+        target_audience,
+        business_location,
+        promotion_offer,
+        promotional_message,
+        status,
+        admin_note,
+        created_at
+      `)
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false });
 
-</form>
+    if (error) throw error;
 
-<p id="promotionStatusMessage" role="status"></p>
-<p class="small">Requests will be reviewed by platform administration before approval.</p>
-</div>
+    if (!data || data.length === 0) {
+      requestsContainer.innerHTML = `
+        <p class="small">
+          You have not submitted any business promotion requests yet.
+          Your requests will appear here after submission.
+        </p>
+      `;
+      return;
+    }
 
-<div class="card">
-<h2>My Promotion Requests</h2>
+    requestsContainer.innerHTML = data.map(request => `
+      <div class="request">
 
-<div id="myPromotionRequests">
-Your submitted requests will appear here.
-</div>
-</div>
+        <h3>${escapeHTML(request.business_name)}</h3>
 
-</div>
+        <span class="status">
+          ${escapeHTML(displayStatus(request.status))}
+        </span>
+
+        <p>
+          <strong>Category:</strong>
+          ${escapeHTML(request.category)}
+        </p>
+
+        <p>
+          <strong>Promotion Goal:</strong>
+          ${escapeHTML(request.promotion_goal)}
+        </p>
+
+        <p>
+          <strong>Product or Service:</strong>
+          ${escapeHTML(request.product_service_name)}
+        </p>
+
+        <p>
+          <strong>Description:</strong>
+          ${escapeHTML(request.description)}
+        </p>
+
+        <p>
+          <strong>Product Details:</strong>
+          ${escapeHTML(request.product_service_details)}
+        </p>
+
+        <p>
+          <strong>Customer Benefits:</strong>
+          ${escapeHTML(request.product_benefits || "Not provided")}
+        </p>
+
+        <p>
+          <strong>Target Audience:</strong>
+          ${escapeHTML(request.target_audience || "Not provided")}
+        </p>
+
+        <p>
+          <strong>Location:</strong>
+          ${escapeHTML(request.business_location || "Not provided")}
+        </p>
+
+        <p>
+          <strong>Special Offer:</strong>
+          ${escapeHTML(request.promotion_offer || "Not provided")}
+        </p>
+
+        <p>
+          <strong>Advertisement Message:</strong>
+          ${escapeHTML(request.promotional_message)}
+        </p>
+
+        ${
+          request.admin_note
+          ? `<div class="note">
+              <strong>Administration Note</strong>
+              <p>${escapeHTML(request.admin_note)}</p>
+            </div>`
+          : ""
+        }
+
+        <p class="small">
+          Submitted: ${escapeHTML(formatDate(request.created_at))}
+        </p>
+
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error("Promotion history error:", error);
+
+    requestsContainer.textContent =
+      "Unable to load your promotion requests. Please refresh the page.";
+  }
+}
+
+async function initializePromotionPage() {
+  try {
+    const {
+      data: { user },
+      error
+    } = await db.auth.getUser();
+
+    if (error) throw error;
+
+    if (!user) {
+      window.location.href = "index.html";
+      return;
+    }
+
+    currentUser = user;
+
+    await loadPromotionRequests(user);
+
+  } catch (error) {
+    console.error("Account loading error:", error);
+
+    requestsContainer.textContent =
+      "Unable to verify your account. Please sign in again.";
+  }
+}
+
+promotionForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    statusMessage.textContent =
+      "Your account could not be verified. Please sign in again.";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  statusMessage.textContent =
+    "Submitting your business for review...";
+
+  const promotionData = {
+    user_id: currentUser.id,
+
+    business_name:
+      document.getElementById("promotionBusinessName").value.trim(),
+
+    category:
+      document.getElementById("promotionCategory").value,
+
+    description:
+      document.getElementById("promotionDescription").value.trim(),
+
+    product_service_name:
+      document.getElementById("promotionProductName").value.trim(),
+
+    product_service_details:
+      document.getElementById("promotionProductDetails").value.trim(),
+
+    product_benefits:
+      document.getElementById("promotionBenefits").value.trim() || null,
+
+    target_audience:
+      document.getElementById("promotionAudience").value.trim() || null,
+
+    business_location:
+      document.getElementById("promotionLocation").value.trim() || null,
+
+    promotion_offer:
+      document.getElementById("promotionOffer").value.trim() || null,
+
+    promotional_message:
+      document.getElementById("promotionMessage").value.trim(),
+
+    promotion_goal:
+      document.getElementById("promotionGoal").value,
+
+    website_url:
+      document.getElementById("promotionWebsite").value.trim() || null,
+
+    contact_email:
+      document.getElementById("promotionEmail").value.trim() || null,
+
+    contact_phone:
+      document.getElementById("promotionPhone").value.trim() || null
+  };
+
+  try {
+    const { error } = await db
+      .from("business_promotion_requests")
+      .insert([promotionData]);
+
+    if (error) throw error;
+
+    promotionForm.reset();
+
+    await loadPromotionRequests(currentUser);
+
+    statusMessage.textContent =
+      "Your business promotion request has been submitted successfully and is awaiting administrative review.";
+
+  } catch (error) {
+    console.error("Promotion submission error:", error);
+
+    statusMessage.textContent =
+      "Submission failed: " + error.message;
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Business for Review";
+  }
+});
+
+initializePromotionPage();
+</script>
+
 </body>
 </html>
