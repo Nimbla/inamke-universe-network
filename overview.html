@@ -4,78 +4,698 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Overview | Inamke Universe Network</title>
+
+<title>ZUNIVRA | Member Dashboard</title>
+
+<meta name="description" content="Welcome to ZUNIVRA, your global digital ecosystem. Connect, grow and prosper.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root {
+  --navy: #061329;
+  --panel: #0c1b35;
+  --gold: #e5b83f;
+  --white: #ffffff;
+  --muted: #aab8ce;
+  --blue: #0875ff;
+  --border: rgba(229,184,63,.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 20px;
-  background: #081321;
-  color: #fff;
+  background: var(--navy);
+  color: var(--white);
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 850px;
-  margin: auto;
+
+button, a {
+  font: inherit;
 }
-.header, .card {
-  background: #14243a;
-  border: 1px solid rgba(212,175,55,.3);
-  border-radius: 15px;
-  padding: 22px;
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #07142b;
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+}
+
+.brand {
+  text-align: center;
+  padding: 15px 5px 25px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.brand-logo {
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.brand p {
+  margin: 5px 0;
+  font-size: 11px;
+  color: #ddd;
+}
+
+.nav-link {
+  display: block;
+  padding: 13px 14px;
+  margin-bottom: 5px;
+  border-radius: 9px;
+  color: #dce5f3;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(110deg,#f2c64e,#bd8312);
+  color: #101729;
+  font-weight: bold;
+}
+
+.sidebar-bottom {
+  margin-top: 30px;
+  padding: 15px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.sidebar-bottom h3 {
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 18px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
   margin-bottom: 18px;
 }
-h1, h2 { color: #d4af37; }
-.small { color: #b7c3d4; font-size: 13px; }
-a { color: #d4af37; text-decoration: none; }
-button {
-  background: #d4af37;
-  color: #081321;
-  border: 0;
-  padding: 12px 18px;
+
+.menu-button {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 10px;
   border-radius: 8px;
+}
+
+.search {
+  flex: 1;
+  max-width: 600px;
+}
+
+.search input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #496080;
+  border-radius: 30px;
+  background: #081832;
+  color: white;
+  outline: none;
+}
+
+.profile-top {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 75% 30%,rgba(0,110,255,.3),transparent 35%),
+    linear-gradient(120deg,#09265a,#061329 70%);
+  border: 1px solid #1768cb;
+  border-radius: 17px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(30px,5vw,55px);
+  color: var(--gold);
+  margin: 0 0 10px;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  font-size: clamp(17px,3vw,25px);
+  margin: 5px 0;
+}
+
+.hero h2 span {
+  color: var(--gold);
+}
+
+.hero p {
+  color: #d5e0f0;
+}
+
+/* CARDS */
+
+.card {
+  background: linear-gradient(145deg,#102442,#08162d);
+  border: 1px solid #354b6b;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--gold);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3,1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.welcome-card h2 {
+  margin: 8px 0;
+  color: var(--gold);
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.button {
+  display: inline-block;
+  border: 0;
+  background: linear-gradient(110deg,#f6d45c,#c58b19);
+  color: #101729;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: bold;
   cursor: pointer;
+  text-align: center;
+}
+
+.button:hover {
+  filter: brightness(1.12);
+}
+
+.quick-section {
+  margin-bottom: 18px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 10px;
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 110px;
+  padding: 12px 5px;
+  border-radius: 12px;
+  border: 1px solid #315b91;
+  background: linear-gradient(145deg,#0752bc,#061a3b);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.quick-action:nth-child(2) {
+  background: linear-gradient(145deg,#087a47,#063521);
+  border-color: #10b96c;
+}
+
+.quick-action:nth-child(3) {
+  background: linear-gradient(145deg,#7014ae,#30065e);
+  border-color: #a34be9;
+}
+
+.quick-action:nth-child(4) {
+  background: linear-gradient(145deg,#b65b00,#683100);
+  border-color: #ff9e19;
+}
+
+.quick-action:nth-child(5) {
+  background: linear-gradient(145deg,#087b8b,#063d50);
+  border-color: #14c4d4;
+}
+
+.quick-action:hover {
+  transform: translateY(-3px);
+}
+
+/* LOWER CONTENT */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 12px;
+}
+
+.info-line {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  font-size: 14px;
+}
+
+.activity-placeholder {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer {
+  margin-top: 20px;
+  padding: 18px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer a {
+  color: var(--gold);
+  margin: 0 7px;
+}
+
+#overviewMessage {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width:1050px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 1000;
+    overflow-y: auto;
+    transition: .25s;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .profile-top {
+    font-size: 12px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .welcome-card {
+    grid-column: span 2;
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 30px 12px;
+  }
+
+  .stat-number {
+    font-size: 20px;
+  }
 }
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-<div class="container">
 
-<div class="header">
-<p class="small">INAMKE UNIVERSE NETWORK</p>
-<h1>My Overview</h1>
-<p>Your membership overview and platform information.</p>
-<a href="index.html">← Back to Dashboard</a>
+<div class="dashboard">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<div class="brand-logo">ZUNIVRA</div>
+<p>Connect. Grow. Prosper.</p>
 </div>
+
+<nav>
+<a href="overview.html" class="nav-link active">🏠 Dashboard</a>
+<a href="account.html" class="nav-link">👤 My Account</a>
+<a href="activities.html" class="nav-link">📊 Activities</a>
+<a href="rewards.html" class="nav-link">🎁 Rewards</a>
+<a href="business-promotion.html" class="nav-link">💼 Business Promotion</a>
+<a href="#" class="nav-link">👥 Connections</a>
+<a href="#" class="nav-link">🛍️ Marketplace</a>
+<a href="support.html" class="nav-link">🎧 Support</a>
+<a href="#" class="nav-link">⚙️ Settings</a>
+<a href="#" class="nav-link">🔒 Privacy Policy</a>
+<a href="#" class="nav-link">📄 Terms & Conditions</a>
+</nav>
+
+<div class="sidebar-bottom">
+<h3>✦ ZUNIVRA</h3>
+<p class="muted">Your digital world of opportunities.</p>
+<p class="gold">Connect. Grow. Prosper.</p>
+</div>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<div class="topbar">
+
+<button class="menu-button" id="menuButton">☰</button>
+
+<div class="search">
+<input type="search" placeholder="Search on ZUNIVRA..." disabled>
+</div>
+
+<div class="profile-top">
+<span id="topMemberName">Member</span>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>ZUNIVRA</h1>
+
+<h2>Connect. <span>Grow.</span> Prosper.</h2>
+
+<p>One Platform. Endless Possibilities.</p>
+
+<p class="gold">A Global Digital Ecosystem</p>
+
+</section>
+
+<!-- MEMBER STATISTICS -->
+
+<section class="dashboard-grid">
+
+<div class="card welcome-card">
+
+<p class="muted">WELCOME BACK</p>
+
+<h2 id="memberName">Loading...</h2>
+
+<p>Explore, engage and grow on ZUNIVRA.</p>
+
+<a href="account.html" class="button">View My Account →</a>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-icon">👥</div>
+
+<div class="muted">Membership</div>
+
+<div class="stat-number" id="membershipStatus">Checking...</div>
+
+<p class="muted">Account status</p>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-icon">⭐</div>
+
+<div class="muted">Your Points</div>
+
+<div class="stat-number" id="memberPoints">0</div>
+
+<p class="muted">Reward points</p>
+
+</div>
+
+<div class="card stat-card">
+
+<div class="stat-icon">🌐</div>
+
+<div class="muted">Platform</div>
+
+<div class="stat-number">ZUNIVRA</div>
+
+<p class="muted">Digital ecosystem</p>
+
+</div>
+
+</section>
+
+<!-- QUICK ACTIONS -->
+
+<section class="card quick-section">
+
+<h3>🚀 Quick Actions</h3>
+
+<div class="quick-grid">
+
+<a href="account.html" class="quick-action">
+<span style="font-size:27px">👤</span>
+View Account
+</a>
+
+<a href="business-promotion.html" class="quick-action">
+<span style="font-size:27px">💼</span>
+Promote Business
+</a>
+
+<a href="rewards.html" class="quick-action">
+<span style="font-size:27px">🎁</span>
+Explore Rewards
+</a>
+
+<a href="activities.html" class="quick-action">
+<span style="font-size:27px">📊</span>
+My Activities
+</a>
+
+<a href="support.html" class="quick-action">
+<span style="font-size:27px">🎧</span>
+Get Support
+</a>
+
+<a href="account.html" class="quick-action">
+<span style="font-size:27px">🌍</span>
+My Profile
+</a>
+
+</div>
+
+</section>
+
+<!-- LOWER DASHBOARD -->
+
+<section class="lower-grid">
+
 <div class="card">
-<h2>Membership Overview</h2>
-<p>Member name: <strong id="memberName">Loading...</strong></p>
-<p>Membership status: <strong id="membershipStatus">Checking...</strong></p>
-<p>Account type: Inamke Universe Network Member</p>
-<p>Reward points: <strong id="memberPoints">Loading...</strong></p>
-<p class="small" id="overviewMessage">Loading your membership information...</p>
+
+<h3>👑 Membership Status</h3>
+
+<div class="info-line">
+Status: <strong id="lowerStatus">Loading...</strong>
+</div>
+
+<div class="info-line">
+Member: <strong id="lowerName">Loading...</strong>
+</div>
+
+<div class="info-line">
+Points: <strong id="lowerPoints">0</strong>
+</div>
+
 </div>
 
 <div class="card">
-<h2>Platform Information</h2>
-<p>Points system: Recording status only.</p>
-<p>Withdrawals: Not available yet.</p>
-</div>
+
+<h3>📈 Your Growth Overview</h3>
+
+<p class="muted">
+Your accumulated reward points.
+</p>
+
+<div class="stat-number gold" id="growthPoints">0</div>
+
+<p class="activity-placeholder">
+Continue exploring ZUNIVRA services and participating in available platform activities.
+</p>
+
+<a href="activities.html" class="button">View Activities →</a>
 
 </div>
-  <script>
+
+<div class="card">
+
+<h3>🎁 Rewards & Benefits</h3>
+
+<p>Explore available reward opportunities.</p>
+
+<p class="muted">
+Your reward points are displayed using your account records.
+</p>
+
+<a href="rewards.html" class="button">View Rewards →</a>
+
+</div>
+
+</section>
+
+<p id="overviewMessage">Loading your membership information...</p>
+
+<div style="margin-top:18px">
+<button class="button" id="logoutButton">Log Out</button>
+</div>
+
+<footer class="footer">
+
+<strong class="gold">ZUNIVRA</strong> |
+Connect. Grow. Prosper.
+
+<p>
+<a href="support.html">Help & Support</a>
+<a href="account.html">My Account</a>
+</p>
+
+<p>© 2026 ZUNIVRA. All rights reserved.</p>
+
+</footer>
+
+</main>
+</div>
+
+<script>
+
+// SUPABASE CONNECTION
+
 const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+// MOBILE MENU
+
+document.getElementById("menuButton").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
+// LOAD MEMBER INFORMATION
+
 async function loadMemberOverview() {
+
   const message = document.getElementById("overviewMessage");
 
   try {
-    const { data: { user }, error: authError } = await db.auth.getUser();
+
+    const {
+      data: { user },
+      error: authError
+    } = await db.auth.getUser();
 
     if (authError) throw authError;
 
@@ -107,47 +727,83 @@ async function loadMemberOverview() {
 
     if (pointsError) throw pointsError;
 
-    if (status?.status === "suspended") {
-      message.textContent = "Your account is suspended. Please contact support.";
-      return;
-    }
-
-    const totalPoints = (entries || []).reduce(
-      (sum, item) => sum + Number(item.points || 0), 0
-    );
-
-    document.getElementById("memberName").textContent =
+    const memberName =
       profile?.display_name || user.email || "Member";
 
-    document.getElementById("membershipStatus").textContent =
-      status?.status || "Not yet assigned";
+    const memberStatus = status?.status || "Not yet assigned";
+
+    const totalPoints = (entries || []).reduce(
+      (sum, item) => sum + Number(item.points || 0),
+      0
+    );
+
+    document.getElementById("memberName").textContent = memberName;
+
+    document.getElementById("topMemberName").textContent = memberName;
+
+    document.getElementById("membershipStatus").textContent = memberStatus;
 
     document.getElementById("memberPoints").textContent = totalPoints;
 
-    message.textContent = "Your membership information has loaded successfully.";
+    document.getElementById("lowerStatus").textContent = memberStatus;
+
+    document.getElementById("lowerName").textContent = memberName;
+
+    document.getElementById("lowerPoints").textContent = totalPoints;
+
+    document.getElementById("growthPoints").textContent = totalPoints;
+
+    if (memberStatus.toLowerCase() === "suspended") {
+
+      message.textContent =
+        "Your account is suspended. Please contact support.";
+
+      return;
+    }
+
+    message.textContent =
+      "Your ZUNIVRA membership information loaded successfully.";
 
   } catch (error) {
-    message.textContent = "Unable to load your membership information: " + error.message;
+
+    message.textContent =
+      "Unable to load membership information: " + error.message;
+
   }
+
 }
 
-loadMemberOverview();  
+// LOGOUT
+
 document.getElementById("logoutButton").addEventListener("click", async () => {
+
   const button = document.getElementById("logoutButton");
+
   button.disabled = true;
   button.textContent = "Logging out...";
 
   const { error } = await db.auth.signOut();
 
   if (error) {
+
     button.disabled = false;
     button.textContent = "Log Out";
-    document.getElementById("overviewMessage").textContent = error.message;
+
+    document.getElementById("overviewMessage").textContent =
+      error.message;
+
     return;
   }
 
   window.location.href = "index.html";
-});    
+
+});
+
+// START
+
+loadMemberOverview();
+
 </script>
+
 </body>
 </html>
