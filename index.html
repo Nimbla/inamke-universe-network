@@ -981,15 +981,7 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
 
   showMessage("Connecting to Google...");
 
-  try {
-    const { error } = await db.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + window.location.pathname
-      }
-    });
-
-    if (error) throw error;
+  localStorage.setItem("zunivra_policy_acceptance_pending", "true");
 
   } catch (error) {
     showMessage(error.message || "Google sign-in failed. Please try again.");
