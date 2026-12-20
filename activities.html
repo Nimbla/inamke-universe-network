@@ -1,79 +1,335 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Activities | Inamke Universe Network</title>
 
-<style>
-body {
-  margin: 0;
-  padding: 20px;
-  background: #081321;
-  color: #fff;
-  font-family: Arial, sans-serif;
-}
-.container {
-  max-width: 850px;
-  margin: auto;
-}
-.header, .card {
-  background: #14243a;
-  border: 1px solid rgba(212,175,55,.3);
-  border-radius: 15px;
-  padding: 22px;
-  margin-bottom: 18px;
-}
-h1, h2, h3 { color: #d4af37; }
-.small { color: #b7c3d4; font-size: 13px; }
-a { color: #d4af37; text-decoration: none; }
-.activity-item {
-  background: rgba(255,255,255,.04);
-  border: 1px solid rgba(212,175,55,.18);
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
-}
-.status {
-  color: #d4af37;
-  font-weight: bold;
-}
-#activityMessage {
-  color: #b7c3d4;
-  line-height: 1.6;
-}
-</style>
+<title>ZUNIVRA | My Activities</title>
+<meta name="description" content="Track your activities and membership history on ZUNIVRA.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#061329;
+  --panel:#102442;
+  --gold:#e5b83f;
+  --muted:#aab8ce;
+  --border:rgba(229,184,63,.3);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--navy);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.dashboard {
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar {
+  width:245px;
+  flex-shrink:0;
+  background:#07142b;
+  border-right:1px solid var(--border);
+  padding:20px 12px;
+}
+
+.brand {
+  text-align:center;
+  padding:15px 5px 25px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+}
+
+.brand-logo {
+  font-size:29px;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.brand p {
+  color:#ddd;
+  font-size:11px;
+}
+
+.nav-link {
+  display:block;
+  padding:13px;
+  margin-bottom:5px;
+  border-radius:9px;
+  color:#dce5f3;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background:linear-gradient(110deg,#f2c64e,#bd8312);
+  color:#101729;
+  font-weight:bold;
+}
+
+.main {
+  flex:1;
+  min-width:0;
+  padding:22px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.menu-button {
+  display:none;
+  background:transparent;
+  color:white;
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:8px;
+}
+
+.card {
+  background:linear-gradient(145deg,#102442,#08162d);
+  border:1px solid #354b6b;
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:18px;
+}
+
+h1,h2,h3 { color:var(--gold); }
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 75% 20%,rgba(0,110,255,.3),transparent 40%),
+    linear-gradient(120deg,#09265a,#061329);
+  border:1px solid #1768cb;
+  border-radius:17px;
+  padding:35px 20px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,45px);
+  margin:0 0 10px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.stat {
+  background:#0a1c37;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+}
+
+.stat-number {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.activity-item {
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(229,184,63,.2);
+  border-radius:12px;
+  padding:17px;
+  margin-top:13px;
+  overflow-wrap:anywhere;
+}
+
+.activity-item h3 {
+  margin-top:0;
+}
+
+.status {
+  display:inline-block;
+  padding:6px 11px;
+  border-radius:20px;
+  background:rgba(229,184,63,.13);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.status.verified {
+  color:#56df9b;
+  background:rgba(40,190,110,.12);
+}
+
+.status.pending {
+  color:#f4c75b;
+  background:rgba(229,184,63,.12);
+}
+
+#activityMessage {
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.button {
+  display:inline-block;
+  background:linear-gradient(110deg,#f6d45c,#c58b19);
+  color:#101729;
+  padding:12px 17px;
+  border-radius:9px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:20px;
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:850px) {
+  .stats { grid-template-columns:1fr 1fr; }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:-260px;
+    z-index:1000;
+    overflow-y:auto;
+    transition:.25s;
+  }
+
+  .sidebar.open { left:0; }
+
+  .main { padding:13px; }
+
+  .menu-button { display:block; }
+
+  .stats { grid-template-columns:1fr 1fr; }
+}
+</style>
 </head>
 
 <body>
-<div class="container">
 
-<div class="header">
-<p class="small">INAMKE UNIVERSE NETWORK</p>
+<div class="dashboard">
+
+<aside class="sidebar" id="sidebar">
+
+<div class="brand">
+<div class="brand-logo">ZUNIVRA</div>
+<p>Connect. Grow. Prosper.</p>
+</div>
+
+<nav>
+<a href="overview.html" class="nav-link">🏠 Dashboard</a>
+<a href="account.html" class="nav-link">👤 My Account</a>
+<a href="activities.html" class="nav-link active">📊 Activities</a>
+<a href="rewards.html" class="nav-link">🎁 Rewards</a>
+<a href="business-promotion.html" class="nav-link">💼 Business Promotion</a>
+<a href="#" class="nav-link">👥 Connections</a>
+<a href="#" class="nav-link">🛍️ Marketplace</a>
+<a href="support.html" class="nav-link">🎧 Support</a>
+<a href="#" class="nav-link">⚙️ Settings</a>
+</nav>
+
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+<button class="menu-button" id="menuButton">☰</button>
+<strong style="color:var(--gold)">ZUNIVRA / Activities</strong>
+<span id="memberName" class="muted">Member</span>
+</div>
+
+<section class="hero">
+<p class="muted">YOUR PERSONAL ACTIVITY CENTRE</p>
 <h1>My Activities</h1>
-<p>Follow your recorded activities and membership history.</p>
-<a href="index.html">← Back to Dashboard</a>
+<p>Track your participation, review your records and follow your progress.</p>
+<strong style="color:var(--gold)">Connect. Grow. Prosper.</strong>
+</section>
+
+<section class="stats">
+
+<div class="stat">
+<div>📊</div>
+<div class="muted">Total Activities</div>
+<div class="stat-number" id="totalActivities">0</div>
 </div>
 
-<div class="card">
-<h2>Activity History</h2>
+<div class="stat">
+<div>✅</div>
+<div class="muted">Verified Activities</div>
+<div class="stat-number" id="verifiedActivities">0</div>
+</div>
+
+<div class="stat">
+<div>⏳</div>
+<div class="muted">Pending Verification</div>
+<div class="stat-number" id="pendingActivities">0</div>
+</div>
+
+</section>
+
+<section class="card" style="margin-top:18px">
+
+<h2>📋 Activity History</h2>
+
 <p id="activityMessage">Loading your activities...</p>
+
 <div id="activityList"></div>
-</div>
 
-<div class="card">
-<h2>Activity Status</h2>
-<p>Here you can review the verification status of your recorded activities.</p>
-<p class="small">Only activities associated with your member account will appear here.</p>
-</div>
+</section>
 
+<section class="card">
+
+<h2>ℹ️ Activity Information</h2>
+
+<p class="muted">
+Your recorded activities are connected to your ZUNIVRA member account.
+Verification information reflects the records currently stored on the platform.
+</p>
+
+<a href="overview.html" class="button">← Back to Dashboard</a>
+
+</section>
+
+<footer class="footer">
+<strong style="color:var(--gold)">ZUNIVRA</strong>
+<p>Connect. Grow. Prosper.</p>
+<p>© 2026 ZUNIVRA. All rights reserved.</p>
+</footer>
+
+</main>
 </div>
 
 <script>
+
 const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
+
 const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
 
 const db = window.supabase.createClient(
@@ -81,65 +337,120 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+document.getElementById("menuButton").addEventListener("click",()=>{
+  document.getElementById("sidebar").classList.toggle("open");
+});
+
 async function loadMemberActivities() {
+
   const message = document.getElementById("activityMessage");
   const activityList = document.getElementById("activityList");
 
   try {
-    const { data: { user }, error: authError } =
-      await db.auth.getUser();
 
-    if (authError) throw authError;
+    const {
+      data:{user},
+      error:authError
+    } = await db.auth.getUser();
 
-    if (!user) {
-      window.location.href = "index.html";
+    if(authError) throw authError;
+
+    if(!user) {
+      window.location.href="index.html";
       return;
     }
 
-    const { data: activities, error } = await db
+    const {data:profile,error:profileError} = await db
+      .from("profiles")
+      .select("display_name")
+      .eq("id",user.id)
+      .maybeSingle();
+
+    if(profileError) throw profileError;
+
+    document.getElementById("memberName").textContent =
+      profile?.display_name || user.email || "Member";
+
+    const {data:activities,error} = await db
       .from("sharing_activity")
-      .select("provider, verified, created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false });
+      .select("provider,verified,created_at")
+      .eq("user_id",user.id)
+      .order("created_at",{ascending:false});
 
-    if (error) throw error;
+    if(error) throw error;
 
-    if (!activities || activities.length === 0) {
-      message.textContent = "You have no recorded activities yet.";
+    const records = activities || [];
+
+    const verified = records.filter(item=>item.verified===true).length;
+
+    const pending = records.length-verified;
+
+    document.getElementById("totalActivities").textContent =
+      records.length;
+
+    document.getElementById("verifiedActivities").textContent =
+      verified;
+
+    document.getElementById("pendingActivities").textContent =
+      pending;
+
+    if(records.length===0) {
+      message.textContent="You have no recorded activities yet.";
       return;
     }
 
     message.textContent =
-      "You have " + activities.length + " recorded activities.";
+      "You have "+records.length+" recorded activities.";
 
-    activityList.innerHTML = activities.map(activity => {
-      const provider = document.createElement("span");
-      provider.textContent = activity.provider || "Platform activity";
+    activityList.innerHTML="";
 
-      const status = activity.verified
-        ? "Verified"
-        : "Not verified";
+    records.forEach(activity=>{
 
-      const date = activity.created_at
-        ? new Date(activity.created_at).toLocaleString()
-        : "Date unavailable";
+      const item=document.createElement("div");
+      item.className="activity-item";
 
-      return `
-        <div class="activity-item">
-          <h3>${provider.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</h3>
-          <p>Verification: <span class="status">${status}</span></p>
-          <p class="small">Recorded: ${date}</p>
-        </div>
-      `;
-    }).join("");
+      const heading=document.createElement("h3");
+      heading.textContent=activity.provider || "Platform activity";
 
-  } catch (error) {
-    message.textContent =
-      "Unable to load activities: " + error.message;
+      const verification=document.createElement("p");
+      const status=document.createElement("span");
+
+      status.className="status "+
+        (activity.verified===true?"verified":"pending");
+
+      status.textContent=
+        activity.verified===true?"Verified":"Not verified";
+
+      verification.textContent="Verification: ";
+      verification.appendChild(status);
+
+      const date=document.createElement("p");
+      date.className="muted";
+
+      date.textContent="Recorded: "+
+        (activity.created_at
+          ?new Date(activity.created_at).toLocaleString()
+          :"Date unavailable");
+
+      item.appendChild(heading);
+      item.appendChild(verification);
+      item.appendChild(date);
+
+      activityList.appendChild(item);
+
+    });
+
+  } catch(error) {
+
+    message.textContent=
+      "Unable to load activities: "+error.message;
+
   }
+
 }
 
 loadMemberActivities();
+
 </script>
 
 </body>
