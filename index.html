@@ -844,22 +844,40 @@ const form = document.getElementById("authForm");
     
 function setLoginMode(value) {
   loginMode = value;
-  document.getElementById("formTitle").textContent = loginMode ? "Welcome Back" : "Create Your Account";
-  document.getElementById("submitButton").textContent = loginMode ? "Log In" : "Create Account";
+
+  document.getElementById("formTitle").textContent =
+    loginMode ? "Welcome Back" : "Create Your Account";
+
+  document.getElementById("submitButton").textContent =
+    loginMode ? "Log In" : "Create Account";
 
   const nameInput = document.getElementById("name");
   nameInput.classList.toggle("hidden", loginMode);
   nameInput.required = !loginMode;
 
-  const termsContainer = document.getElementById("termsAgreementContainer");
-  const termsCheckbox = document.getElementById("termsAgreement");
+  const termsContainer =
+    document.getElementById("termsAgreementContainer");
 
-  termsContainer.classList.toggle("hidden", loginMode);
-  document.getElementById("forgotPasswordContainer").classList.toggle("hidden", !loginMode);
+  const termsCheckbox =
+    document.getElementById("termsAgreement");
+
+  // Keep the agreement visible in both login and signup modes.
+  termsContainer.classList.remove("hidden");
+
+  // Email registration requires agreement.
   termsCheckbox.required = !loginMode;
 
-  document.getElementById("password").autocomplete = loginMode ? "current-password" : "new-password";
-  document.getElementById("switchMode").textContent = loginMode ? "Need an account? Sign up" : "Already have an account? Log in";
+  document.getElementById("forgotPasswordContainer")
+    .classList.toggle("hidden", !loginMode);
+
+  document.getElementById("password").autocomplete =
+    loginMode ? "current-password" : "new-password";
+
+  document.getElementById("switchMode").textContent =
+    loginMode
+      ? "Need an account? Sign up"
+      : "Already have an account? Log in";
+
   showMessage("");
 }
 document.getElementById("togglePasswordButton").addEventListener("click", () => {
