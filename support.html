@@ -4,52 +4,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support | Inamke Universe Network</title>
+<title>Help & Support | ZUNIVRA</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 20px;
-  background: #081321;
-  color: #fff;
+  background: #071321;
+  color: #f5f7fb;
   font-family: Arial, sans-serif;
 }
-.container {
-  max-width: 850px;
-  margin: auto;
+
+.layout {
+  display: flex;
+  min-height: 100vh;
 }
-.header, .card {
-  background: #14243a;
+
+.sidebar {
+  width: 245px;
+  background: #0c1b2d;
+  border-right: 1px solid rgba(212,175,55,.2);
+  padding: 28px 18px;
+  flex-shrink: 0;
+}
+
+.brand {
+  color: #d4af37;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 5px 10px 35px;
+}
+
+.nav-label {
+  color: #718198;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin: 25px 10px 12px;
+}
+
+.sidebar a {
+  display: block;
+  padding: 13px 14px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  color: #c5d0df;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: rgba(212,175,55,.13);
+  color: #e6c45b;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.topbar p {
+  color: #9aa9bd;
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+
+.profile {
+  color: #e6c45b;
   border: 1px solid rgba(212,175,55,.3);
+  padding: 10px 15px;
+  border-radius: 25px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 35px;
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 18px;
+  background: linear-gradient(120deg,#142b45,#0b192b 75%);
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #d4af37;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  color: #f1d477;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: #b9c6d6;
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.section-title {
+  color: #f1d477;
+  font-size: 20px;
+  margin: 30px 0 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #112238;
+  border: 1px solid rgba(212,175,55,.2);
   border-radius: 15px;
-  padding: 22px;
+  padding: 25px;
   margin-bottom: 18px;
 }
-h1, h2 { color: #d4af37; }
-.small { color: #b7c3d4; font-size: 13px; }
-a { color: #d4af37; text-decoration: none; }
+
+.card h2,
+.card h3 {
+  color: #e8c65d;
+  margin-top: 0;
+}
+
+.card p {
+  color: #aebdd0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.contact-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: rgba(212,175,55,.12);
+  color: #e8c65d;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.contact-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 15px;
+  background: rgba(212,175,55,.13);
+  border: 1px solid rgba(212,175,55,.3);
+  border-radius: 8px;
+  color: #f0d477;
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.contact-link:hover {
+  background: rgba(212,175,55,.22);
+}
+
+.faq {
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.faq:last-child {
+  border-bottom: none;
+}
+
+.faq h3 {
+  color: #e8c65d;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.faq p {
+  margin: 0;
+  color: #9eafc4;
+  font-size: 13px;
+}
+
+.notice {
+  border-left: 3px solid #d4af37;
+  padding: 14px 16px;
+  background: rgba(212,175,55,.07);
+  border-radius: 5px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.footer {
+  text-align: center;
+  color: #718198;
+  font-size: 12px;
+  padding: 25px 10px;
+}
+
+@media(max-width:850px) {
+  .layout {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 15px;
+    border-right: none;
+    border-bottom: 1px solid rgba(212,175,55,.2);
+  }
+
+  .brand {
+    margin: 5px 8px 15px;
+  }
+
+  .nav-label {
+    display: none;
+  }
+
+  .sidebar nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .sidebar a {
+    white-space: nowrap;
+    margin: 0;
+    padding: 10px 12px;
+  }
+
+  .main {
+    padding: 20px 15px;
+  }
+}
+
+@media(max-width:550px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 25px 20px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
 
-<div class="header">
-<p class="small">INAMKE UNIVERSE NETWORK</p>
-<h1>Help & Support</h1>
-<p>We're here to help you with your membership and platform services.</p>
-<a href="index.html">← Back to Dashboard</a>
+<div class="layout">
+
+<aside class="sidebar">
+
+  <div class="brand">ZUNIVRA</div>
+
+  <div class="nav-label">MAIN MENU</div>
+
+  <nav>
+    <a href="overview.html">Dashboard</a>
+    <a href="account.html">My Account</a>
+    <a href="activities.html">Activities</a>
+    <a href="rewards.html">Rewards</a>
+    <a href="business-promotion.html">Business Promotion</a>
+    <a href="#">Connections</a>
+    <a href="#">Marketplace</a>
+    <a href="support.html" class="active">Support</a>
+  </nav>
+
+</aside>
+
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <strong>Help & Support</strong>
+      <p>We're here to assist you</p>
+    </div>
+
+    <div class="profile">Member Area</div>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">ZUNIVRA SUPPORT CENTRE</div>
+
+    <h1>How Can We Help You?</h1>
+
+    <p>
+      Need assistance with your account, membership or platform
+      services? Our support team is available to receive your
+      enquiries and help you find solutions.
+    </p>
+  </section>
+
+  <h2 class="section-title">Contact Our Support Team</h2>
+
+  <div class="cards">
+
+    <section class="card">
+
+      <div class="contact-icon">✉</div>
+
+      <h3>Email Support</h3>
+
+      <p>
+        Send us an email for account assistance, technical problems,
+        membership enquiries or general questions.
+      </p>
+
+      <a class="contact-link"
+        href="mailto:inamkeuniverse@gmail.com?subject=ZUNIVRA%20Support%20Request">
+        Email Support Team
+      </a>
+
+    </section>
+
+    <section class="card">
+
+      <div class="contact-icon">?</div>
+
+      <h3>Account Assistance</h3>
+
+      <p>
+        Contact support if you experience login difficulties,
+        account access problems or issues using platform services.
+      </p>
+
+      <a class="contact-link"
+        href="mailto:inamkeuniverse@gmail.com?subject=ZUNIVRA%20Account%20Assistance">
+        Request Account Help
+      </a>
+
+    </section>
+
+  </div>
+
+  <h2 class="section-title">Frequently Asked Questions</h2>
+
+  <section class="card">
+
+    <div class="faq">
+      <h3>1. How do I access my account?</h3>
+      <p>
+        Sign in using your registered account credentials.
+        You can access your account information from the My Account page.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>2. Where can I see my platform activities?</h3>
+      <p>
+        Visit the Activities page to review your recorded
+        platform activities.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>3. How do I check my points?</h3>
+      <p>
+        Open the Rewards page to view your recorded points balance.
+        Points are not currently available for cash withdrawal.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>4. How can I promote my business?</h3>
+      <p>
+        Visit Business Promotion, complete the submission form
+        and send your request for administrative review.
+      </p>
+    </div>
+
+    <div class="faq">
+      <h3>5. Are rewards and withdrawals available?</h3>
+      <p>
+        The reward and cash withdrawal programme is not currently
+        available. Official updates will be communicated when
+        arrangements are ready.
+      </p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Important Information</h2>
+
+  <section class="card">
+
+    <div class="notice">
+      <p>
+        For your security, never share your password,
+        authentication codes or private account credentials
+        with anyone claiming to represent ZUNIVRA.
+      </p>
+    </div>
+
+    <p>
+      When contacting support, describe your issue clearly.
+      Never include your password or authentication codes in
+      your support message.
+    </p>
+
+  </section>
+
+  <div class="footer">
+    © 2026 ZUNIVRA. Connect. Grow. Prosper.
+  </div>
+
+</main>
 </div>
 
-<div class="card">
-<h2>Contact Support</h2>
-<p>For assistance with your account or platform services, contact our support team.</p>
-<p>Email: <a href="mailto:inamkeuniverse@gmail.com">inamkeuniverse@gmail.com</a></p>
-</div>
-
-<div class="card">
-<h2>Account Assistance</h2>
-<p>Contact us if you experience login problems, account issues, or difficulties using platform services.</p>
-</div>
-
-</div>
 </body>
 </html>
