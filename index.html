@@ -954,17 +954,29 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
     });
 
     document.getElementById("googleButton").addEventListener("click", async () => {
-      showMessage("Connecting to Google...");
-      try {
-        const { error } = await db.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: window.location.origin + window.location.pathname }
-        });
-        if (error) throw error;
-      } catch (error) {
-        showMessage(error.message || "Google sign-in failed. Please try again.");
+  const termsAgreement = document.getElementById("termsAgreement");
+
+  if (!termsAgreement || !termsAgreement.checked) {
+    showMessage("Please read and accept the Privacy Policy and Terms & Conditions before continuing with Google.");
+    return;
+  }
+
+  showMessage("Connecting to Google...");
+
+  try {
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
       }
     });
+
+    if (error) throw error;
+
+  } catch (error) {
+    showMessage(error.message || "Google sign-in failed. Please try again.");
+  }
+});
     document.getElementById("forgotPasswordButton").addEventListener("click", async (event) => {
   event.preventDefault();
 
