@@ -136,54 +136,59 @@ const db = window.supabase.createClient(
 const inviteLink = document.getElementById("inviteLink");
 const message = document.getElementById("message");
 
+
 async function loadInvitationLink() {
-  const { data, error } = await db.auth.getSession();
-
-  if (error || !data.session) {
-    window.location.href = "index.html";
-    return;
-  }
-
-  const user = data.session.user;
-
-  const link = new URL("index.html", window.location.href);
-  link.searchParams.set("ref", user.id);
-
-  inviteLink.value = link.href;
-  }
-    const { data: referrals, error: referralError } = await db
-    .from("profiles")
-    .select("display_name, created_at")
-    .eq("referred_by", user.id)
-    .order("created_at", { ascending: false });
-
   const totalElement = document.getElementById("totalReferrals");
   const historyElement = document.getElementById("referralHistory");
 
-  if (referralError) {
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error || !data.session) {
+      window.location.href = "index.html";
+      return;
+    }
+
+    const user = data.session.user;
+
+    const link = new URL("index.html", window.location.href);
+    link.searchParams.set("ref", user.id);
+    inviteLink.value = link.href;
+
+    const { data: referrals, error: referralError } = await db
+      .from("profiles")
+      .select("display_name, created_at")
+      .eq("referred_by", user.id)
+      .order("created_at", { ascending: false });
+
+    if (referralError) {
+      totalElement.textContent = "Unavailable";
+      historyElement.textContent = referralError.message;
+      return;
+    }
+
+    totalElement.textContent = (referrals || []).length;
+    historyElement.textContent = "";
+
+    if (!referrals || referrals.length === 0) {
+      historyElement.textContent = "You haven't invited anyone yet.";
+    } else {
+      referrals.forEach(referral => {
+        const item = document.createElement("p");
+        const name = referral.display_name || "ZUNIVRA Member";
+        const date = referral.created_at
+          ? new Date(referral.created_at).toLocaleDateString()
+          : "Date unavailable";
+
+        item.textContent = name + " — Joined: " + date;
+        historyElement.appendChild(item);
+      });
+    }
+  } catch (error) {
     totalElement.textContent = "Unavailable";
-    historyElement.textContent = "Could not load referral history.";
-    return;
+    historyElement.textContent = "Something went wrong: " + error.message;
   }
-
-  totalElement.textContent = (referrals || []).length;
-
-  historyElement.textContent = "";
-
-  if (!referrals || referrals.length === 0) {
-    historyElement.textContent = "You haven't invited anyone yet.";
-  } else {
-    referrals.forEach(referral => {
-      const item = document.createElement("p");
-      const name = referral.display_name || "ZUNIVRA Member";
-      const date = referral.created_at
-        ? new Date(referral.created_at).toLocaleDateString()
-        : "Date unavailable";
-
-      item.textContent = name + " — Joined: " + date;
-      historyElement.appendChild(item);
-    });
-  }
+}
 
 
 document.getElementById("copyButton").addEventListener("click", async () => {
