@@ -466,11 +466,31 @@ a {
   color: #e5b83f;
 }
 
-#dashboard .status-grid {
+#dashboard .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 12px;
-  margin-bottom: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#dashboard .welcome-card {
+  grid-column: span 2;
+}
+
+#dashboard .stat-card {
+  text-align: center;
+}
+
+#dashboard .stat-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+#dashboard .stat-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e5b83f;
+  margin-top: 8px;
 }
 
 #dashboard .points {
