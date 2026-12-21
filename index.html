@@ -674,153 +674,241 @@ a {
 
     
 
+
 <section id="dashboard" class="hidden">
 
   <div class="dashboard-layout">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
-      <h3>✦ ZUNIVRA</h3>
-      <p class="small">CONNECT. GROW. PROSPER.</p>
+      <div class="brand">
+        <div class="brand-logo">ZUNIVRA</div>
+        <p>Connect. Grow. Prosper.</p>
+      </div>
 
       <nav class="dashboard-navigation">
 
-        <a href="index.html" class="nav-card">⌂ Dashboard</a>
+        <a href="index.html" class="nav-card">🏠 Dashboard</a>
         <a href="account.html" class="nav-card">👤 My Account</a>
-        <a href="activities.html" class="nav-card">◷ Activities</a>
+        <a href="activities.html" class="nav-card">📊 Activities</a>
         <a href="rewards.html" class="nav-card">🎁 Rewards</a>
-        <a href="business-promotion.html" class="nav-card">📊 Business Promotion</a>
-        <a href="marketplace.html" class="nav-card">🛒 Marketplace</a>
-        <a href="community.html" class="nav-card">👥 Community</a>
-        <a href="support.html" class="nav-card">◉ Support</a>
+        <a href="business-promotion.html" class="nav-card">💼 Business Promotion</a>
+        <a href="support.html" class="nav-card">🎧 Support</a>
+        <a href="privacy.html" class="nav-card">🔒 Privacy Policy</a>
+        <a href="terms.html" class="nav-card">📄 Terms &amp; Conditions</a>
 
       </nav>
 
+      <div class="sidebar-bottom">
+        <h3>✦ ZUNIVRA</h3>
+        <p>Your digital world of opportunities.</p>
+        <p>Connect. Grow. Prosper.</p>
+      </div>
+
     </aside>
 
-    <!-- MAIN DASHBOARD -->
-    <div class="dashboard-main">
+    <!-- MAIN CONTENT -->
+    <main class="main">
 
       <!-- TOP HEADER -->
-      <div class="card">
-        <h2>Welcome to ZUNIVRA</h2>
-        <p>Your digital membership and opportunities dashboard.</p>
+      <div class="topbar">
 
-        <div class="dashboard-header-actions">
-          <button type="button" id="notificationButton">🔔 Notifications</button>
-          <button type="button" id="messageButton">✉ Messages</button>
-        </div>
-      </div>
-
-      <!-- WELCOME PROFILE -->
-      <div class="card">
-        <p class="small">MEMBER DASHBOARD</p>
-        <h2>Welcome back!</h2>
-        <p id="welcome"></p>
-        <p><strong>Membership:</strong> ZUNIVRA Member</p>
-        <p><strong>Account security:</strong> Protected login</p>
-      </div>
-
-      <!-- DASHBOARD STATISTICS -->
-      <div class="status-grid">
-
-        <div class="card">
-          <h3>Total Members</h3>
-          <p class="points">—</p>
-        </div>
-
-        <div class="card">
-          <h3>Your Points</h3>
-          <p class="points">—</p>
-        </div>
-
-        <div class="card">
-          <h3>Available Rewards</h3>
-          <p class="points">—</p>
-        </div>
-
-        <div class="card">
-          <h3>Wallet Balance</h3>
-          <p class="points">—</p>
+        <div class="profile-top">
+          <span id="topMemberName">Member</span>
         </div>
 
       </div>
+
+      <!-- HERO -->
+      <section class="hero">
+
+        <h1>ZUNIVRA</h1>
+
+        <h2>Connect. <span>Grow.</span> Prosper.</h2>
+
+        <p>One Platform. Endless Possibilities.</p>
+
+        <p>A Global Digital Ecosystem</p>
+
+      </section>
+
+      <!-- MEMBER STATISTICS -->
+      <section class="dashboard-grid">
+
+        <div class="card welcome-card">
+
+          <p>WELCOME BACK</p>
+
+          <h2 id="memberName">Loading...</h2>
+
+          <p>Explore, engage and grow on ZUNIVRA.</p>
+
+          <a href="account.html" class="button">
+            View My Account →
+          </a>
+
+        </div>
+
+        <div class="card stat-card">
+
+          <div class="stat-icon">👥</div>
+
+          <div>Membership</div>
+
+          <div class="stat-number" id="membershipStatus">
+            Checking...
+          </div>
+
+          <p>Account status</p>
+
+        </div>
+
+        <div class="card stat-card">
+
+          <div class="stat-icon">⭐</div>
+
+          <div>Your Points</div>
+
+          <div class="stat-number" id="memberPoints">0</div>
+
+          <p>Reward points</p>
+
+        </div>
+
+        <div class="card stat-card">
+
+          <div class="stat-icon">🌐</div>
+
+          <div>Platform</div>
+
+          <div class="stat-number">ZUNIVRA</div>
+
+          <p>Digital ecosystem</p>
+
+        </div>
+
+      </section>
 
       <!-- QUICK ACTIONS -->
-      <div class="card">
-        <h2>Quick Actions</h2>
+      <section class="card quick-section">
 
-        <div class="status-grid">
+        <h3>🚀 Quick Actions</h3>
 
-          <button type="button" id="inviteFriendsButton">
-            👥 Invite Friends
-          </button>
+        <div class="quick-grid">
 
-          <a href="business-promotion.html" class="nav-card">
-            📢 Promote Business
+          <a href="account.html" class="quick-action">
+            <span>👤</span>
+            View Account
           </a>
 
-          <a href="rewards.html" class="nav-card">
-            🎁 Claim Rewards
+          <a href="business-promotion.html" class="quick-action">
+            <span>💼</span>
+            Promote Business
           </a>
 
-          <a href="community.html" class="nav-card">
-            👥 Join Community
+          <a href="rewards.html" class="quick-action">
+            <span>🎁</span>
+            Explore Rewards
           </a>
 
-          <a href="marketplace.html" class="nav-card">
-            🛒 Visit Marketplace
+          <a href="activities.html" class="quick-action">
+            <span>📊</span>
+            My Activities
           </a>
 
-          <a href="support.html" class="nav-card">
-            🎧 Get Support
+          <a href="support.html" class="quick-action">
+            <span>🎧</span>
+            Get Support
+          </a>
+
+          <a href="account.html" class="quick-action">
+            <span>🌍</span>
+            My Profile
           </a>
 
         </div>
-      </div>
 
-      <!-- RECENT ACTIVITY -->
-      <div class="card">
-        <h2>⚡ Recent Activities</h2>
-        <p>View your latest account activities.</p>
-        <a href="activities.html">View All Activities →</a>
-      </div>
+      </section>
 
-      <!-- MEMBERSHIP AND REWARDS -->
-      <div class="card">
-        <h2>🏆 Your Membership Status</h2>
-        <p>ZUNIVRA Member</p>
-        <a href="account.html">View Account →</a>
-      </div>
+      <!-- LOWER DASHBOARD -->
+      <section class="lower-grid">
 
-      <div class="card">
-        <h2>🎁 Rewards &amp; Benefits</h2>
-        <p>Explore available rewards and membership benefits.</p>
-        <a href="rewards.html">Explore Rewards →</a>
-      </div>
+        <div class="card">
 
-      <!-- SUPPORT -->
-      <div class="card" id="support">
-        <h3>Contact &amp; Support</h3>
-        <p>
-          Need help with your account?
-          <a href="mailto:officialzunivra@gmail.com">
-            officialzunivra@gmail.com
+          <h3>👑 Membership Status</h3>
+
+          <p>Status: <strong id="lowerStatus">Loading...</strong></p>
+
+          <p>Member: <strong id="lowerName">Loading...</strong></p>
+
+          <p>Points: <strong id="lowerPoints">0</strong></p>
+
+        </div>
+
+        <div class="card">
+
+          <h3>📈 Your Growth Overview</h3>
+
+          <p>Your accumulated reward points.</p>
+
+          <div class="stat-number" id="growthPoints">0</div>
+
+          <p>
+            Continue exploring ZUNIVRA services and participating
+            in available platform activities.
+          </p>
+
+          <a href="activities.html" class="button">
+            View Activities →
           </a>
-        </p>
-      </div>
 
-      <!-- LOGOUT -->
-      <button class="secondary" id="logoutButton" type="button">
-        Log Out
-      </button>
+        </div>
+
+        <div class="card">
+
+          <h3>🎁 Rewards &amp; Benefits</h3>
+
+          <p>Explore available reward opportunities.</p>
+
+          <p>Your reward points are displayed using your account records.</p>
+
+          <a href="rewards.html" class="button">
+            View Rewards →
+          </a>
+
+        </div>
+
+      </section>
 
       <p id="dashboardMessage" role="status" aria-live="polite"></p>
 
-    </div>
+      <div>
+        <button class="button" id="logoutButton" type="button">
+          Log Out
+        </button>
+      </div>
+
+      <footer class="footer">
+
+        <strong>ZUNIVRA</strong> |
+        Connect. Grow. Prosper.
+
+        <p>
+          <a href="support.html">Help &amp; Support</a>
+          <a href="account.html">My Account</a>
+        </p>
+
+        <p>© 2026 ZUNIVRA. All rights reserved.</p>
+
+      </footer>
+
+    </main>
+
   </div>
+
 </section>
+
 
   </main>
   <section id="adminPanel" class="admin">
