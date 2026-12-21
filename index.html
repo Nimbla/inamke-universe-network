@@ -381,6 +381,131 @@ a {
   scroll-margin-top: 25px;
 }
 
+/* =================================
+   ZUNIVRA PREMIUM DASHBOARD
+================================= */
+
+#dashboard {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+#dashboard .dashboard-layout {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+}
+
+#dashboard .sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #07142b;
+  border: 1px solid rgba(229,184,63,.35);
+  border-radius: 14px;
+  padding: 20px 12px;
+  min-height: 700px;
+}
+
+#dashboard .sidebar h3 {
+  color: #e5b83f;
+  text-align: center;
+}
+
+#dashboard .dashboard-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+#dashboard .dashboard-navigation .nav-card {
+  display: block;
+  padding: 12px;
+  border-radius: 9px;
+  color: #dce5f3;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+#dashboard .dashboard-navigation .nav-card:hover {
+  background: linear-gradient(110deg,#f2c64e,#bd8312);
+  color: #101729;
+}
+
+#dashboard .dashboard-main {
+  flex: 1;
+  min-width: 0;
+}
+
+#dashboard .card {
+  background: linear-gradient(145deg,#102442,#08162d);
+  border: 1px solid #354b6b;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+#dashboard .card h2,
+#dashboard .card h3 {
+  color: #e5b83f;
+}
+
+#dashboard .status-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#dashboard .points {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e5b83f;
+}
+
+#dashboard .dashboard-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#dashboard button,
+#dashboard .nav-card {
+  cursor: pointer;
+}
+
+@media(max-width:850px) {
+  #dashboard .dashboard-layout {
+    flex-direction: column;
+  }
+
+  #dashboard .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  #dashboard .dashboard-navigation {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:480px) {
+  #dashboard {
+    padding: 5px;
+  }
+
+  #dashboard .status-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #dashboard .card {
+    padding: 13px;
+  }
+}
+
   </style>
 </head>
 <body>
