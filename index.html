@@ -1341,47 +1341,89 @@ document.getElementById("googleButton").addEventListener("click", async () => {
 });
 
     async function loadDashboard(user) {
-      if (!user?.id) return;
-      document.getElementById("welcomeSection").classList.add("hidden");
-      dashboardUserId = user.id;
-      authSection.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-      dashboardMessage.textContent = "Loading your account...";
-      document.getElementById("welcome").textContent = "Hello, " + (user.user_metadata?.display_name || user.email || "Member");
+  if (!user?.id) return;
 
-      const { data: profile, error: profileError } = await db
-        .from("profiles").select("id, display_name").eq("id", user.id).maybeSingle();
-      if (profileError) {
-        dashboardMessage.textContent = "Could not load your profile: " + profileError.message;
-        return;
-      }
+  document.getElementById("welcomeSection").classList.add("hidden");
 
-      if (!profile) {
-        const { error } = await db.from("profiles").insert({
-          id: user.id,
-          display_name: user.user_metadata?.display_name || ""
-        });
-        if (error) {
-          dashboardMessage.textContent = "Profile setup issue: " + error.message;
-          return;
-        }
-      }
+  dashboardUserId = user.id;
+  authSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
 
-      
-const { data: entries, error: pointsError } = await db
-  .from("points_ledger")
-  .select("points")
-  .eq("user_id", user.id);
+  dashboardMessage.textContent = "Loading your account...";
 
-if (pointsError) {
-  dashboardMessage.textContent = "Could not load points: " + pointsError.message;
-  return;
-}
+  const { data: profile, error: profileError } = await db
+    .from("profiles")
+    .select("id, display_name")
+    .eq("id", user.id)
+    .maybeSingle();
 
+  if (profileError) {
+    dashboardMessage.textContent =
+      "Could not load your profile: " + profileError.message;
+    return;
+  }
 
-const total = (entries || []).reduce((sum, item) => sum + Number(item.points || 0), 0);
+  let displayName =
+    profile?.display_name ||
+    user.user_metadata?.display_name ||
+    user.email ||
+    "Member";
 
-dashboardMessage.textContent = "Your account is ready.";
+  if (!profile) {
+    const { error } = await db.from("profiles").insert({
+      id: user.id,
+      display_name: displayName
+    });
+
+    if (error) {
+      dashboardMessage.textContent =
+        "Profile setup issue: " + error.message;
+      return;
+    }
+  }
+
+  const { data: memberStatus, error: statusError } = await db
+    .from("member_status")
+    .select("status")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (statusError) {
+    dashboardMessage.textContent =
+      "Could not load membership status: " + statusError.message;
+    return;
+  }
+
+  const { data: entries, error: pointsError } = await db
+    .from("points_ledger")
+    .select("points")
+    .eq("user_id", user.id);
+
+  if (pointsError) {
+    dashboardMessage.textContent =
+      "Could not load points: " + pointsError.message;
+    return;
+  }
+
+  const total = (entries || []).reduce(
+    (sum, item) => sum + Number(item.points || 0),
+    0
+  );
+
+  const status = memberStatus?.status || "Not available";
+
+  document.getElementById("memberName").textContent = displayName;
+  document.getElementById("topMemberName").textContent = displayName;
+  document.getElementById("lowerName").textContent = displayName;
+
+  document.getElementById("membershipStatus").textContent = status;
+  document.getElementById("lowerStatus").textContent = status;
+
+  document.getElementById("memberPoints").textContent = total;
+  document.getElementById("lowerPoints").textContent = total;
+  document.getElementById("growthPoints").textContent = total;
+
+  dashboardMessage.textContent = "Your account is ready.";
 }
 
 
