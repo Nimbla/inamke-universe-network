@@ -1545,9 +1545,10 @@ document.getElementById("googleButton").addEventListener("click", async () => {
 
   if (!profile) {
     const { error } = await db.from("profiles").insert({
-      id: user.id,
-      display_name: displayName
-    });
+  id: user.id,
+  display_name: displayName,
+  referred_by: user.user_metadata?.referred_by || null
+});
 
     if (error) {
       dashboardMessage.textContent =
