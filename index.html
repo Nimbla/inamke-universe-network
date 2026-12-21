@@ -1671,11 +1671,7 @@ async function loadDashboard(user) {
   }
 });
 
-    document.getElementById("logoutButton").addEventListener("click", async () => {
-      dashboardMessage.textContent = "Logging out...";
-      const { error } = await db.auth.signOut();
-      if (error) dashboardMessage.textContent = error.message;
-    });
+    
 
     async function loadAdminPanel() {
       const panel = document.getElementById("adminPanel");
