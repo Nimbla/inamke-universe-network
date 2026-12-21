@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invite Members | ZUNIVRA</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #071426;
+  color: #ffffff;
+}
+
+.container {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #10243d;
+  border: 1px solid #c9a44c;
+  border-radius: 15px;
+}
+
+h1 {
+  color: #e2bd65;
+  margin-bottom: 10px;
+}
+
+p {
+  line-height: 1.7;
+  color: #d4dce8;
+}
+
+.invite-box {
+  margin-top: 25px;
+  padding: 20px;
+  background: #071426;
+  border-radius: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #c9a44c;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #111111;
+}
+
+button, .back-link {
+  display: inline-block;
+  padding: 13px 18px;
+  margin: 8px 5px 0 0;
+  border: none;
+  border-radius: 7px;
+  background: #d5ad50;
+  color: #071426;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover, .back-link:hover {
+  background: #f0ce78;
+}
+
+#message {
+  margin-top: 15px;
+  color: #e2bd65;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Invite Members</h1>
+
+  <p>
+    Grow with ZUNIVRA. Invite friends, family and other people
+    to join our community and discover opportunities to connect,
+    grow and prosper.
+  </p>
+
+  <div class="invite-box">
+
+    <h3>Your Personal Invitation Link</h3>
+
+    <p>Share this link with people you want to invite to ZUNIVRA.</p>
+
+    <input type="text" id="inviteLink" readonly
+      placeholder="Generating your invitation link...">
+
+    <button type="button" id="copyButton">Copy Invitation Link</button>
+
+    <button type="button" id="shareButton">Share Invitation</button>
+
+    <p id="message" role="status"></p>
+
+  </div>
+
+  <a href="index.html" class="back-link">Back to Dashboard</a>
+
+</div>
+
+<script>
+const SUPABASE_URL = "https://dhyaqpiucpymbgbmparj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-SwxOicj2jIXaZsZnknT5w_sStDzE2Y";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const inviteLink = document.getElementById("inviteLink");
+const message = document.getElementById("message");
+
+async function loadInvitationLink() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  const user = data.session.user;
+
+  const link = new URL("index.html", window.location.href);
+  link.searchParams.set("ref", user.id);
+
+  inviteLink.value = link.href;
+}
+
+document.getElementById("copyButton").addEventListener("click", async () => {
+  if (!inviteLink.value) return;
+
+  try {
+    await navigator.clipboard.writeText(inviteLink.value);
+    message.textContent = "Invitation link copied successfully!";
+  } catch (error) {
+    inviteLink.select();
+    message.textContent = "Select and copy your invitation link.";
+  }
+});
+
+document.getElementById("shareButton").addEventListener("click", async () => {
+  if (!inviteLink.value) return;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "Join ZUNIVRA",
+        text: "Connect. Grow. Prosper. Join ZUNIVRA!",
+        url: inviteLink.value
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        message.textContent = "Unable to open sharing options.";
+      }
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(inviteLink.value);
+      message.textContent = "Invitation link copied. You can now share it.";
+    } catch (error) {
+      message.textContent = "Please copy your invitation link manually.";
+    }
+  }
+});
+
+loadInvitationLink();
+</script>
+
+</body>
+</html>
