@@ -1439,8 +1439,9 @@ const referrerId = new URLSearchParams(window.location.search).get("ref");
             options: {
               data: {
   display_name: name,
-  privacy_policy_accepted: true,
-  terms_accepted: true
+referred_by: referrerId || null,
+privacy_policy_accepted: true,
+terms_accepted: true
 },
               emailRedirectTo: window.location.origin + window.location.pathname
             }
