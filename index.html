@@ -632,7 +632,15 @@ a {
 
   #dashboard .dashboard-navigation {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #dashboard .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #dashboard .lower-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -641,12 +649,33 @@ a {
     padding: 5px;
   }
 
-  #dashboard .status-grid {
+  #dashboard .main {
+    padding: 10px;
+  }
+
+  #dashboard .dashboard-grid,
+  #dashboard .lower-grid {
     grid-template-columns: 1fr;
+  }
+
+  #dashboard .welcome-card {
+    grid-column: span 1;
+  }
+
+  #dashboard .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   #dashboard .card {
     padding: 13px;
+  }
+
+  #dashboard .hero {
+    padding: 18px;
+  }
+
+  #dashboard .hero h1 {
+    font-size: 25px;
   }
 }
 
