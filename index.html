@@ -1431,7 +1431,7 @@ document.getElementById("welcomeLoginButton").addEventListener("click", () => {
     termsCheckbox?.focus();
     return;
   }
-
+const referrerId = new URLSearchParams(window.location.search).get("ref");
   const { data, error } = await db.auth.signUp({
           
             email,
