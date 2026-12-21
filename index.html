@@ -540,7 +540,86 @@ a {
 #dashboard .nav-card {
   cursor: pointer;
 }
+#dashboard .lower-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
 
+#dashboard .lower-grid .card {
+  margin-bottom: 0;
+}
+
+#dashboard .footer {
+  margin-top: 30px;
+  padding: 20px 10px;
+  border-top: 1px solid rgba(229,184,63,.25);
+  color: #aebbd0;
+  text-align: center;
+  font-size: 13px;
+}
+
+#dashboard .footer a {
+  display: inline-block;
+  margin: 8px;
+  color: #e5b83f;
+  text-decoration: none;
+}
+
+#dashboard .sidebar-bottom {
+  margin-top: 25px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(229,184,63,.25);
+  color: #aebbd0;
+  text-align: center;
+  font-size: 12px;
+}
+
+#dashboard .brand {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#dashboard .brand-logo {
+  color: #e5b83f;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+#dashboard .brand p {
+  color: #aebbd0;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+#dashboard .hero {
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(229,184,63,.35);
+  background: linear-gradient(120deg,#102c50,#07142b);
+}
+
+#dashboard .hero h1 {
+  color: #e5b83f;
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+#dashboard .hero h2 {
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+#dashboard .hero h2 span {
+  color: #e5b83f;
+}
+
+#dashboard .hero p {
+  color: #c5d0df;
+}
 @media(max-width:850px) {
   #dashboard .dashboard-layout {
     flex-direction: column;
