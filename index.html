@@ -1514,16 +1514,11 @@ document.getElementById("googleButton").addEventListener("click", async () => {
   }
 });
 
-    async function loadDashboard(user) {
+   
+async function loadDashboard(user) {
   if (!user?.id) return;
 
-  document.getElementById("welcomeSection").classList.add("hidden");
-
   dashboardUserId = user.id;
-  authSection.classList.add("hidden");
-  dashboard.classList.remove("hidden");
-
-  dashboardMessage.textContent = "Loading your account...";
 
   const { data: profile, error: profileError } = await db
     .from("profiles")
@@ -1532,74 +1527,31 @@ document.getElementById("googleButton").addEventListener("click", async () => {
     .maybeSingle();
 
   if (profileError) {
-    dashboardMessage.textContent =
-      "Could not load your profile: " + profileError.message;
+    showMessage("Could not load your profile: " + profileError.message);
     return;
   }
 
-  let displayName =
-    profile?.display_name ||
-    user.user_metadata?.display_name ||
-    user.email ||
-    "Member";
-
   if (!profile) {
+    const displayName =
+      user.user_metadata?.display_name ||
+      user.email ||
+      "Member";
+
     const { error } = await db.from("profiles").insert({
-  id: user.id,
-  display_name: displayName,
-  referred_by: user.user_metadata?.referred_by || null
-});
+      id: user.id,
+      display_name: displayName,
+      referred_by: user.user_metadata?.referred_by || null
+    });
 
     if (error) {
-      dashboardMessage.textContent =
-        "Profile setup issue: " + error.message;
+      showMessage("Profile setup issue: " + error.message);
       return;
     }
   }
 
-  const { data: memberStatus, error: statusError } = await db
-    .from("member_status")
-    .select("status")
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (statusError) {
-    dashboardMessage.textContent =
-      "Could not load membership status: " + statusError.message;
-    return;
-  }
-
-  const { data: entries, error: pointsError } = await db
-    .from("points_ledger")
-    .select("points")
-    .eq("user_id", user.id);
-
-  if (pointsError) {
-    dashboardMessage.textContent =
-      "Could not load points: " + pointsError.message;
-    return;
-  }
-
-  const total = (entries || []).reduce(
-    (sum, item) => sum + Number(item.points || 0),
-    0
-  );
-
-  const status = memberStatus?.status || "Not available";
-
-  document.getElementById("memberName").textContent = displayName;
-  document.getElementById("topMemberName").textContent = displayName;
-  document.getElementById("lowerName").textContent = displayName;
-
-  document.getElementById("membershipStatus").textContent = status;
-  document.getElementById("lowerStatus").textContent = status;
-
-  document.getElementById("memberPoints").textContent = total;
-  document.getElementById("lowerPoints").textContent = total;
-  document.getElementById("growthPoints").textContent = total;
-
-  dashboardMessage.textContent = "Your account is ready.";
+  window.location.href = "overview.html";
 }
+ 
 
 
     async function checkSession() {
