@@ -1666,10 +1666,12 @@ async function loadDashboard(user) {
 
   } catch (error) {
     message.textContent = error.message || "Password update failed. Please try again.";
-  } finally {
+    } finally {
     button.disabled = false;
+  }
+});
 
-    checkSession();
+checkSession();
   </script>
 </body>
 </html>
