@@ -433,13 +433,22 @@ async function loadMemberRewards() {
 
     if (todayError) throw todayError;
 
-    if (todayEntries && todayEntries.length > 0) {
-      todayStatus.textContent =
-        "Completed! You have earned today's 5 points.";
-    } else {
-      todayStatus.textContent =
-        "Not completed. Claim your 5 points today.";
-    }
+    
+if (todayEntries && todayEntries.length > 0) {
+  todayStatus.textContent =
+    "Completed! You have earned today's 5 points.";
+
+  dailyCheckinBtn.textContent = "Already Checked In Today";
+  dailyCheckinBtn.disabled = true;
+
+} else {
+  todayStatus.textContent =
+    "Not completed. Claim your 5 points today.";
+
+  dailyCheckinBtn.textContent = "Claim Daily 5 Points";
+  dailyCheckinBtn.disabled = false;
+}
+
 
     // Load recent points history
     const { data: history, error: historyError } = await db
@@ -507,8 +516,9 @@ dailyCheckinBtn.addEventListener("click", async () => {
     checkinMessage.textContent =
       "Unable to complete check-in. Please try again.";
   } finally {
-    dailyCheckinBtn.disabled = false;
-  }
+  // Refresh the button state from the database.
+  await loadMemberRewards();
+}
 });
 
 loadMemberRewards();
