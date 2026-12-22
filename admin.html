@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZUNIVRA | Administrator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #071426;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    .admin-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .admin-header {
+      padding: 25px;
+      background: #102541;
+      border: 1px solid #c9a646;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      color: #e2bd55;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    .admin-card {
+      background: #102541;
+      padding: 22px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border: 1px solid #263c58;
+    }
+
+    .admin-card h2 {
+      color: #e2bd55;
+      margin-top: 0;
+    }
+
+    #adminStatus {
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .logout-btn {
+      background: #c9a646;
+      color: #071426;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="admin-container">
+
+    <header class="admin-header">
+      <div class="brand">ZUNIVRA</div>
+      <p class="subtitle">Administrator Control Centre</p>
+      <p>Connect. Grow. Prosper.</p>
+    </header>
+
+    <section class="admin-card">
+      <h2>Administrator Access</h2>
+      <p id="adminStatus">Checking administrator access...</p>
+      <button class="logout-btn" id="adminLogoutBtn" type="button">
+        Logout
+      </button>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <div class="admin-card">
+        <h2>Platform Overview</h2>
+        <p>Administrator dashboard is ready.</p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
