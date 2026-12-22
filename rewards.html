@@ -366,9 +366,12 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+
 async function loadMemberRewards() {
   const message = document.getElementById("rewardsMessage");
   const pointsDisplay = document.getElementById("rewardPoints");
+  const todayStatus = document.getElementById("todayCheckinStatus");
+  const pointsHistory = document.getElementById("pointsHistory");
 
   try {
     const {
@@ -383,6 +386,7 @@ async function loadMemberRewards() {
       return;
     }
 
+    // Load total points
     const { data: entries, error: pointsError } = await db
       .from("points_ledger")
       .select("points")
@@ -398,6 +402,70 @@ async function loadMemberRewards() {
     pointsDisplay.textContent =
       totalPoints.toLocaleString();
 
+    // Calculate today's date in Nigeria time
+    const now = new Date();
+
+    const lagosDate = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Lagos",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(now);
+
+    const [year, month, day] = lagosDate.split("-").map(Number);
+
+    const dayStart = new Date(
+      Date.UTC(year, month - 1, day) - 60 * 60 * 1000
+    );
+
+    const dayEnd = new Date(
+      dayStart.getTime() + 24 * 60 * 60 * 1000
+    );
+
+    // Check today's check-in
+    const { data: todayEntries, error: todayError } = await db
+      .from("points_ledger")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("description", "Daily check-in")
+      .gte("created_at", dayStart.toISOString())
+      .lt("created_at", dayEnd.toISOString());
+
+    if (todayError) throw todayError;
+
+    if (todayEntries && todayEntries.length > 0) {
+      todayStatus.textContent =
+        "Completed! You have earned today's 5 points.";
+    } else {
+      todayStatus.textContent =
+        "Not completed. Claim your 5 points today.";
+    }
+
+    // Load recent points history
+    const { data: history, error: historyError } = await db
+      .from("points_ledger")
+      .select("points, description, created_at")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(10);
+
+    if (historyError) throw historyError;
+
+    if (!history || history.length === 0) {
+      pointsHistory.textContent =
+        "No points history available yet.";
+    } else {
+      pointsHistory.textContent = history.map(item => {
+        const date = new Date(item.created_at).toLocaleString();
+
+        const description = item.description || "Reward points";
+
+        const sign = Number(item.points) >= 0 ? "+" : "";
+
+        return `${description} | ${sign}${item.points} points | ${date}`;
+      }).join("\n\n");
+    }
+
     message.textContent =
       "Your recorded points balance is up to date.";
 
@@ -408,8 +476,11 @@ async function loadMemberRewards() {
       "Unable to load your reward points. Please try again.";
 
     pointsDisplay.textContent = "Unavailable";
+    todayStatus.textContent = "Unable to load check-in status.";
+    pointsHistory.textContent = "Unable to load points history.";
   }
 }
+
 
 const dailyCheckinBtn = document.getElementById("dailyCheckinBtn");
 const checkinMessage = document.getElementById("checkinMessage");
