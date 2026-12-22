@@ -111,6 +111,16 @@ const db = window.supabase.createClient(
 );
 </script>
   <script>
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Unable to log out. Please try again.");
+    return;
+  }
+
+  window.location.href = "index.html";
+});
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
