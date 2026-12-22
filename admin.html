@@ -150,9 +150,9 @@ async function checkAdminAccess() {
     dashboard.hidden = false;
 
   } catch (error) {
-    console.error("Admin access error:", error);
-    status.textContent = "Unable to verify administrator access.";
-  }
+  console.error("Admin access error:", error);
+  status.textContent = "Error: " + error.message;
+}
 }
 
 checkAdminAccess();
