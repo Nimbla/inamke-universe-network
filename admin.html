@@ -5,7 +5,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ZUNIVRA | Administrator</title>
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
 
+.stat-box {
+  background: #071426;
+  border: 1px solid #c9a646;
+  border-radius: 9px;
+  padding: 18px;
+}
+
+.stat-box h3 {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.stat-box p {
+  color: #e2bd55;
+  font-size: 25px;
+  font-weight: bold;
+}
   <style>
     * {
       box-sizing: border-box;
@@ -93,12 +115,49 @@
       </button>
     </section>
 
-    <section id="adminDashboard" hidden>
-      <div class="admin-card">
-        <h2>Platform Overview</h2>
-        <p>Administrator dashboard is ready.</p>
+    
+<section id="adminDashboard" hidden>
+
+  <div class="admin-card">
+    <h2>Platform Overview</h2>
+    <p>Welcome to the ZUNIVRA Administrator Control Centre.</p>
+  </div>
+
+  <div class="admin-card">
+    <h2>Platform Statistics</h2>
+
+    <div class="stats-grid">
+
+      <div class="stat-box">
+        <h3>Registered Members</h3>
+        <p id="totalMembers">Loading...</p>
       </div>
-    </section>
+
+      <div class="stat-box">
+        <h3>Active Members</h3>
+        <p id="activeMembers">Loading...</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Suspended Members</h3>
+        <p id="suspendedMembers">Loading...</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Total Points Issued</h3>
+        <p id="totalPoints">Loading...</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>Promotion Requests</h3>
+        <p id="totalPromotions">Loading...</p>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
 
   </main>
 <script>
