@@ -181,6 +181,75 @@ const db = window.supabase.createClient(
 
   window.location.href = "index.html";
 });
+ 
+async function loadPlatformStats() {
+  const formatNumber = (number) =>
+    Number(number || 0).toLocaleString();
+
+  try {
+    // Total registered members
+    const { count: members, error: membersError } = await db
+      .from("profiles")
+      .select("*", { count: "exact", head: true });
+
+    if (membersError) throw membersError;
+
+    document.getElementById("totalMembers").textContent =
+      formatNumber(members);
+
+    // Active members
+    const { count: active, error: activeError } = await db
+      .from("member_status")
+      .select("*", { count: "exact", head: true })
+      .eq("status", "active");
+
+    if (activeError) throw activeError;
+
+    document.getElementById("activeMembers").textContent =
+      formatNumber(active);
+
+    // Suspended members
+    const { count: suspended, error: suspendedError } = await db
+      .from("member_status")
+      .select("*", { count: "exact", head: true })
+      .eq("status", "suspended");
+
+    if (suspendedError) throw suspendedError;
+
+    document.getElementById("suspendedMembers").textContent =
+      formatNumber(suspended);
+
+    // Total points issued
+    const { data: points, error: pointsError } = await db
+      .from("points_ledger")
+      .select("points");
+
+    if (pointsError) throw pointsError;
+
+    const totalPoints = (points || []).reduce(
+      (sum, item) => sum + Number(item.points || 0),
+      0
+    );
+
+    document.getElementById("totalPoints").textContent =
+      formatNumber(totalPoints);
+
+    // Business promotion requests
+    const { count: promotions, error: promotionsError } = await db
+      .from("business_promotion_requests")
+      .select("*", { count: "exact", head: true });
+
+    if (promotionsError) throw promotionsError;
+
+    document.getElementById("totalPromotions").textContent =
+      formatNumber(promotions);
+
+  } catch (error) {
+    console.error("Platform statistics error:", error);
+    alert("Unable to load platform statistics: " + error.message);
+  }
+}
+   
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
@@ -208,7 +277,7 @@ async function checkAdminAccess() {
 
     status.textContent = "Administrator access verified.";
     dashboard.hidden = false;
-
+await loadPlatformStats();
   } catch (error) {
   console.error("Admin access error:", error);
   status.textContent = "Error: " + error.message;
