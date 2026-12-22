@@ -399,6 +399,35 @@ async function loadMemberRewards() {
   }
 }
 
+const dailyCheckinBtn = document.getElementById("dailyCheckinBtn");
+const checkinMessage = document.getElementById("checkinMessage");
+
+dailyCheckinBtn.addEventListener("click", async () => {
+  dailyCheckinBtn.disabled = true;
+  checkinMessage.textContent = "Processing your check-in...";
+
+  try {
+    const { data, error } = await db.rpc("claim_daily_checkin");
+
+    if (error) {
+      throw error;
+    }
+
+    checkinMessage.textContent = data.message;
+
+    if (data.success) {
+      await loadMemberRewards();
+    }
+
+  } catch (error) {
+    console.error("Daily check-in error:", error);
+    checkinMessage.textContent =
+      "Unable to complete check-in. Please try again.";
+  } finally {
+    dailyCheckinBtn.disabled = false;
+  }
+});
+
 loadMemberRewards();
 </script>
 
