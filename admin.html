@@ -568,7 +568,96 @@ viewButton.onclick = () => window.viewMemberDetails(member.id);
   });
 }
 
+let allTransactions = [];
 
+async function loadTransactions() {
+  const message = document.getElementById("transactionMessage");
+  const tableBody = document.getElementById("transactionsTableBody");
+  const searchInput = document.getElementById("transactionSearch");
+
+  message.textContent = "Loading transactions...";
+
+  try {
+    const { data: transactions, error } = await db
+      .from("transactions")
+      .select("id, user_id, transaction_type, amount, currency, status, reference, created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    allTransactions = transactions || [];
+
+    renderTransactions(allTransactions);
+
+    message.textContent = allTransactions.length
+      ? "Total transactions: " + allTransactions.length.toLocaleString()
+      : "No transactions have been recorded yet.";
+
+    searchInput.oninput = () => {
+      const search = searchInput.value.trim().toLowerCase();
+
+      const filtered = allTransactions.filter(item =>
+        (item.user_id || "").toLowerCase().includes(search) ||
+        (item.reference || "").toLowerCase().includes(search) ||
+        (item.transaction_type || "").toLowerCase().includes(search)
+      );
+
+      renderTransactions(filtered);
+
+      message.textContent =
+        "Showing " + filtered.length + " of " +
+        allTransactions.length + " transactions.";
+    };
+
+  } catch (error) {
+    console.error("Transaction loading error:", error);
+    message.textContent = "Unable to load transactions: " + error.message;
+  }
+}
+
+function renderTransactions(transactions) {
+  const tableBody = document.getElementById("transactionsTableBody");
+  tableBody.replaceChildren();
+
+  if (!transactions.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 7;
+    cell.style.padding = "15px";
+    cell.textContent = "No transactions found.";
+
+    row.appendChild(cell);
+    tableBody.appendChild(row);
+    return;
+  }
+
+  transactions.forEach(item => {
+    const row = document.createElement("tr");
+
+    const values = [
+      item.id,
+      item.user_id,
+      item.transaction_type,
+      Number(item.amount || 0).toLocaleString() + " " + (item.currency || ""),
+      item.status,
+      item.reference || "Not provided",
+      item.created_at
+        ? new Date(item.created_at).toLocaleString()
+        : "Not available"
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      cell.style.padding = "12px";
+      cell.style.borderTop = "1px solid #263c58";
+      row.appendChild(cell);
+    });
+
+    tableBody.appendChild(row);
+  });
+}
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
