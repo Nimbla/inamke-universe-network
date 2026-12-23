@@ -494,6 +494,84 @@
 
 </div>
 
+<div class="admin-card" id="ceoEarningsManagement">
+
+  <h2>CEO Earnings Management</h2>
+  <p>Record and monitor earnings allocated to the ZUNIVRA CEO.</p>
+
+  <h3>Record CEO Earnings</h3>
+
+  <div style="display:grid; gap:12px;">
+
+    <input
+      type="number"
+      id="ceoAmount"
+      placeholder="Enter amount"
+      min="0.01"
+      step="0.01"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <select
+      id="ceoCurrency"
+      style="padding:13px; border-radius:7px;"
+    >
+      <option value="NGN">NGN - Nigerian Naira</option>
+      <option value="USD">USD - US Dollar</option>
+    </select>
+
+    <input
+      type="text"
+      id="ceoDescription"
+      placeholder="Description of earnings"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <input
+      type="text"
+      id="ceoReference"
+      placeholder="Payment reference (optional)"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <button type="button" id="saveCeoEarningButton">
+      Record CEO Earnings
+    </button>
+
+  </div>
+
+  <p id="ceoEarningMessage"></p>
+
+  <hr>
+
+  <h3>CEO Earnings History</h3>
+
+  <p id="ceoEarningSummary">Loading CEO earnings...</p>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; min-width:700px;">
+      <thead>
+        <tr style="color:#e2bd55; text-align:left;">
+          <th style="padding:12px;">Amount</th>
+          <th style="padding:12px;">Currency</th>
+          <th style="padding:12px;">Description</th>
+          <th style="padding:12px;">Status</th>
+          <th style="padding:12px;">Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="ceoEarningsTableBody">
+        <tr>
+          <td colspan="5" style="padding:15px;">
+            No CEO earnings loaded yet.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
 </section>
 
 
