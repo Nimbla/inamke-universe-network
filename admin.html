@@ -1236,6 +1236,7 @@ await loadPlatformStats();
     await loadMembers();
     await loadTransactions();
     await loadExpenses();
+    await loadCEOFinancialSummary();
   } catch (error) {
   console.error("Admin access error:", error);
   status.textContent = "Error: " + error.message;
