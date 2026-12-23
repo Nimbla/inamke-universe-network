@@ -753,6 +753,127 @@ function renderTransactions(transactions) {
     tableBody.appendChild(row);
   });
 }
+    
+async function loadExpenses() {
+  const message = document.getElementById("expenseSummary");
+  const tableBody = document.getElementById("expensesTableBody");
+
+  message.textContent = "Loading expenses...";
+
+  try {
+    const { data, error } = await db
+      .from("expenses")
+      .select("description, category, amount, currency, expense_date, created_at")
+      .order("expense_date", { ascending: false });
+
+    if (error) throw error;
+
+    tableBody.replaceChildren();
+
+    if (!data || data.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="5" style="padding:15px;">
+            No expenses have been recorded yet.
+          </td>
+        </tr>
+      `;
+
+      message.textContent = "Total expenses: 0";
+      return;
+    }
+
+    data.forEach(item => {
+      const row = document.createElement("tr");
+
+      const values = [
+        item.description,
+        item.category,
+        Number(item.amount).toLocaleString() + " " + item.currency,
+        item.expense_date,
+        item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "Not available"
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        cell.style.padding = "12px";
+        cell.style.borderTop = "1px solid #263c58";
+        row.appendChild(cell);
+      });
+
+      tableBody.appendChild(row);
+    });
+
+    message.textContent = "Total recorded expenses: " + data.length;
+
+  } catch (error) {
+    console.error("Expense loading error:", error);
+    message.textContent = "Unable to load expenses: " + error.message;
+  }
+}
+
+
+async function saveExpense() {
+  const description = document.getElementById("expenseDescription").value.trim();
+  const category = document.getElementById("expenseCategory").value;
+  const amount = Number(document.getElementById("expenseAmount").value);
+  const currency = document.getElementById("expenseCurrency").value;
+  const expenseDate = document.getElementById("expenseDate").value;
+  const message = document.getElementById("expenseMessage");
+  const button = document.getElementById("saveExpenseButton");
+
+  if (!description || !category || !amount || amount <= 0 || !expenseDate) {
+    message.textContent = "Please complete all expense fields correctly.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Saving expense...";
+
+  try {
+    const { data: userData, error: userError } = await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Administrator session not found.");
+    }
+
+    const { error } = await db
+      .from("expenses")
+      .insert([{
+        description: description,
+        category: category,
+        amount: amount,
+        currency: currency,
+        expense_date: expenseDate,
+        created_by: userData.user.id
+      }]);
+
+    if (error) throw error;
+
+    message.textContent = "Expense saved successfully!";
+
+    document.getElementById("expenseDescription").value = "";
+    document.getElementById("expenseCategory").value = "";
+    document.getElementById("expenseAmount").value = "";
+    document.getElementById("expenseDate").value = "";
+
+    await loadExpenses();
+
+  } catch (error) {
+    console.error("Expense saving error:", error);
+    message.textContent = "Unable to save expense: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+
+document.getElementById("saveExpenseButton").addEventListener("click", saveExpense);
+
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
@@ -783,6 +904,7 @@ async function checkAdminAccess() {
 await loadPlatformStats();
     await loadMembers();
     await loadTransactions();
+    await loadExpenses();
   } catch (error) {
   console.error("Admin access error:", error);
   status.textContent = "Error: " + error.message;
