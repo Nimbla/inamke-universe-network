@@ -784,9 +784,31 @@ async function loadExpenses() {
       .select("description, category, amount, currency, expense_date, created_at")
       .order("expense_date", { ascending: false });
 
-    if (error) throw error;
+    
+if (error) throw error;
 
-    tableBody.replaceChildren();
+const totalNGN = (data || [])
+  .filter(item => item.currency === "NGN")
+  .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+const totalUSD = (data || [])
+  .filter(item => item.currency === "USD")
+  .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+document.getElementById("totalExpensesNGN").textContent =
+  "₦" + totalNGN.toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+document.getElementById("totalExpensesUSD").textContent =
+  "$" + totalUSD.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+tableBody.replaceChildren();
+
 
     if (!data || data.length === 0) {
       tableBody.innerHTML = `
