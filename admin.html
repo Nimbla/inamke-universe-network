@@ -305,8 +305,8 @@ async function loadMembers() {
 
   try {
     const { data: profiles, error: profilesError } = await db
-      .from("profiles")
-      .select("id, display_name")
+      .select("id, display_name, created_at, referred_by")
+  
       .order("display_name", { ascending: true });
 
     if (profilesError) throw profilesError;
