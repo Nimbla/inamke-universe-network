@@ -353,6 +353,7 @@ async function loadMembers() {
   }
 }
 
+
 function renderMembers(members) {
   const tableBody = document.getElementById("membersTableBody");
   tableBody.replaceChildren();
@@ -373,21 +374,60 @@ function renderMembers(members) {
   members.forEach(member => {
     const row = document.createElement("tr");
 
-    [member.display_name || "Unnamed Member",
-     member.id,
-     member.status,
-     "Management controls coming soon"
-    ].forEach(value => {
-      const cell = document.createElement("td");
+    const nameCell = document.createElement("td");
+    nameCell.textContent = member.display_name || "Unnamed Member";
+
+    const idCell = document.createElement("td");
+    idCell.textContent = member.id;
+
+    const statusCell = document.createElement("td");
+    statusCell.textContent = member.status;
+
+    const actionCell = document.createElement("td");
+
+    const statusSelect = document.createElement("select");
+    statusSelect.id = `status-${member.id}`;
+
+    ["active", "suspended", "pending"].forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+
+      if (member.status === status) {
+        option.selected = true;
+      }
+
+      statusSelect.appendChild(option);
+    });
+
+    const noteInput = document.createElement("input");
+    noteInput.type = "text";
+    noteInput.id = `note-${member.id}`;
+    noteInput.placeholder = "Administrator note";
+
+    const updateButton = document.createElement("button");
+    updateButton.type = "button";
+    updateButton.textContent = "Update Status";
+    updateButton.onclick = () => window.updateMemberStatus(member.id);
+
+    actionCell.append(
+      statusSelect,
+      document.createElement("br"),
+      noteInput,
+      document.createElement("br"),
+      updateButton
+    );
+
+    [nameCell, idCell, statusCell, actionCell].forEach(cell => {
       cell.style.padding = "12px";
       cell.style.borderTop = "1px solid #263c58";
-      cell.textContent = value;
       row.appendChild(cell);
     });
 
     tableBody.appendChild(row);
   });
 }
+
 
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
