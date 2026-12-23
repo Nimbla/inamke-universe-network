@@ -498,14 +498,21 @@ function renderMembers(members) {
   alert("Update button clicked.");
   window.updateMemberStatus(member.id);
 });
+const viewButton = document.createElement("button");
+viewButton.type = "button";
+viewButton.textContent = "View Details";
+viewButton.style.marginTop = "8px";
 
+viewButton.onclick = () => window.viewMemberDetails(member.id);
     actionCell.append(
-      statusSelect,
-      document.createElement("br"),
-      noteInput,
-      document.createElement("br"),
-      updateButton
-    );
+  statusSelect,
+  document.createElement("br"),
+  noteInput,
+  document.createElement("br"),
+  updateButton,
+  document.createElement("br"),
+  viewButton
+);
 
     [nameCell, idCell, statusCell, actionCell].forEach(cell => {
       cell.style.padding = "12px";
