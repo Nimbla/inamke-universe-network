@@ -965,6 +965,90 @@ async function saveExpense() {
 
 document.getElementById("saveExpenseButton").addEventListener("click", saveExpense);
 
+async function recordMemberReward() {
+  const memberId = document.getElementById("rewardMemberId").value.trim();
+  const amount = Number(document.getElementById("rewardAmount").value);
+  const reference = document.getElementById("rewardReference").value.trim();
+  const description = document.getElementById("rewardDescription").value.trim();
+  const message = document.getElementById("rewardMessage");
+  const button = document.getElementById("recordRewardButton");
+
+  if (!memberId || !amount || amount <= 0 || !reference || !description) {
+    message.textContent = "Please complete all fields correctly.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Verifying member and recording payment...";
+
+  try {
+    const { data: userData, error: userError } = await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Administrator session not found.");
+    }
+
+    const { data: member, error: memberError } = await db
+      .from("profiles")
+      .select("id")
+      .eq("id", memberId)
+      .maybeSingle();
+
+    if (memberError) throw memberError;
+
+    if (!member) {
+      throw new Error("Member ID was not found.");
+    }
+
+    const { data: existing, error: referenceError } = await db
+      .from("transactions")
+      .select("id")
+      .eq("reference", reference)
+      .maybeSingle();
+
+    if (referenceError) throw referenceError;
+
+    if (existing) {
+      throw new Error("This payment reference already exists.");
+    }
+
+    const { error } = await db
+      .from("transactions")
+      .insert([{
+        user_id: memberId,
+        transaction_type: "member_reward",
+        amount: amount,
+        currency: "NGN",
+        status: "completed",
+        description: description,
+        reference: reference,
+        verified_at: new Date().toISOString()
+      }]);
+
+    if (error) throw error;
+
+    message.textContent = "Member payment recorded successfully!";
+
+    document.getElementById("rewardMemberId").value = "";
+    document.getElementById("rewardAmount").value = "";
+    document.getElementById("rewardReference").value = "";
+    document.getElementById("rewardDescription").value = "";
+
+    await loadTransactions();
+
+  } catch (error) {
+    console.error("Member reward recording error:", error);
+    message.textContent = "Unable to record payment: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document
+  .getElementById("recordRewardButton")
+  .addEventListener("click", recordMemberReward);
+
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
