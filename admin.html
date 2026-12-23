@@ -1283,6 +1283,154 @@ async function loadCEOFinancialSummary() {
   }
 }
 
+async function loadCeoEarnings() {
+  const message = document.getElementById("ceoEarningSummary");
+  const tableBody = document.getElementById("ceoEarningsTableBody");
+
+  message.textContent = "Loading CEO earnings...";
+
+  try {
+    const { data, error } = await db
+      .from("ceo_earnings")
+      .select("amount, currency, description, status, allocation_date")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    tableBody.replaceChildren();
+
+    if (!data || data.length === 0) {
+      tableBody.innerHTML = `
+        <tr>
+          <td colspan="5" style="padding:15px;">
+            No CEO earnings have been recorded yet.
+          </td>
+        </tr>
+      `;
+
+      message.textContent = "No CEO earnings recorded yet.";
+
+      document.getElementById("ceoEarningsNGN").textContent = "₦0.00";
+      document.getElementById("ceoEarningsUSD").textContent = "$0.00";
+      return;
+    }
+
+    let totalNGN = 0;
+    let totalUSD = 0;
+
+    data.forEach(item => {
+      if (item.status === "paid") {
+        if (item.currency === "NGN") {
+          totalNGN += Number(item.amount);
+        }
+
+        if (item.currency === "USD") {
+          totalUSD += Number(item.amount);
+        }
+      }
+
+      const row = document.createElement("tr");
+
+      const values = [
+        Number(item.amount).toLocaleString(),
+        item.currency,
+        item.description,
+        item.status,
+        item.allocation_date || "Not available"
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value ?? "";
+        cell.style.padding = "12px";
+        cell.style.borderTop = "1px solid #263c58";
+        row.appendChild(cell);
+      });
+
+      tableBody.appendChild(row);
+    });
+
+    document.getElementById("ceoEarningsNGN").textContent =
+      "₦" + totalNGN.toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    document.getElementById("ceoEarningsUSD").textContent =
+      "$" + totalUSD.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+    message.textContent =
+      "Total CEO earnings records: " + data.length;
+
+  } catch (error) {
+    console.error("CEO earnings loading error:", error);
+    message.textContent = "Unable to load CEO earnings: " + error.message;
+  }
+}
+
+
+async function saveCeoEarning() {
+  const amount = Number(document.getElementById("ceoAmount").value);
+  const currency = document.getElementById("ceoCurrency").value;
+  const description = document.getElementById("ceoDescription").value.trim();
+  const reference = document.getElementById("ceoReference").value.trim();
+  const message = document.getElementById("ceoEarningMessage");
+  const button = document.getElementById("saveCeoEarningButton");
+
+  if (!amount || amount <= 0 || !description) {
+    message.textContent = "Enter a valid amount and description.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Recording CEO earnings...";
+
+  try {
+    const { data: userData, error: userError } = await db.auth.getUser();
+
+    if (userError || !userData.user) {
+      throw new Error("Administrator session not found.");
+    }
+
+    const earning = {
+      amount: amount,
+      currency: currency,
+      description: description,
+      reference: reference || null,
+      created_by: userData.user.id
+    };
+
+    const { error } = await db
+      .from("ceo_earnings")
+      .insert([earning]);
+
+    if (error) throw error;
+
+    message.textContent =
+      "CEO earnings allocation recorded successfully. Status: Allocated.";
+
+    document.getElementById("ceoAmount").value = "";
+    document.getElementById("ceoDescription").value = "";
+    document.getElementById("ceoReference").value = "";
+
+    await loadCeoEarnings();
+
+  } catch (error) {
+    console.error("CEO earnings saving error:", error);
+    message.textContent = "Unable to record CEO earnings: " + error.message;
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document
+  .getElementById("saveCeoEarningButton")
+  .addEventListener("click", saveCeoEarning);
+
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
