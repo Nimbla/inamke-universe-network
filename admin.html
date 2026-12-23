@@ -1303,7 +1303,7 @@ async function loadCeoEarnings() {
     if (!data || data.length === 0) {
       tableBody.innerHTML = `
         <tr>
-          <td colspan="5" style="padding:15px;">
+          <td colspan="6" style="padding:15px;">
             No CEO earnings have been recorded yet.
           </td>
         </tr>
@@ -1348,6 +1348,26 @@ async function loadCeoEarnings() {
         row.appendChild(cell);
       });
 
+      const actionCell = document.createElement("td");
+      actionCell.style.padding = "12px";
+      actionCell.style.borderTop = "1px solid #263c58";
+
+      if (item.status === "allocated") {
+        const payButton = document.createElement("button");
+
+        payButton.type = "button";
+        payButton.textContent = "Mark as Paid";
+
+        payButton.addEventListener("click", () => {
+          markCeoEarningPaid(item.id);
+        });
+
+        actionCell.appendChild(payButton);
+      } else {
+        actionCell.textContent = "Paid";
+      }
+
+      row.appendChild(actionCell);
       tableBody.appendChild(row);
     });
 
