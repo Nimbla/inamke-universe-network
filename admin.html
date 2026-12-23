@@ -212,7 +212,51 @@
   </button>
 </div>
   </div>
+<div class="admin-card" id="transactionManagement">
 
+  <h2>Transaction Management</h2>
+  <p>Monitor and review ZUNIVRA financial transactions.</p>
+
+  <input
+    type="text"
+    id="transactionSearch"
+    placeholder="Search by member ID or reference..."
+    style="width:100%; padding:13px; border-radius:7px;
+    border:1px solid #c9a646; background:#071426;
+    color:white; font-size:15px; margin-bottom:15px;"
+  >
+
+  <p id="transactionMessage">
+    Loading transactions...
+  </p>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%; border-collapse:collapse; min-width:900px;">
+
+      <thead>
+        <tr style="color:#e2bd55; text-align:left;">
+          <th style="padding:12px;">Transaction ID</th>
+          <th style="padding:12px;">Member ID</th>
+          <th style="padding:12px;">Type</th>
+          <th style="padding:12px;">Amount</th>
+          <th style="padding:12px;">Status</th>
+          <th style="padding:12px;">Reference</th>
+          <th style="padding:12px;">Date</th>
+        </tr>
+      </thead>
+
+      <tbody id="transactionsTableBody">
+        <tr>
+          <td colspan="7" style="padding:15px;">
+            No transactions loaded yet.
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>
 </section>
 
 
