@@ -322,9 +322,27 @@
 
   <hr>
 
-  <h3>Expense History</h3>
+  
+<h3>Expense Summary</h3>
 
-  <p id="expenseSummary">Loading expenses...</p>
+<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:15px 0;">
+
+  <div class="admin-card">
+    <p>Total Expenses (NGN)</p>
+    <h2 id="totalExpensesNGN">₦0.00</h2>
+  </div>
+
+  <div class="admin-card">
+    <p>Total Expenses (USD)</p>
+    <h2 id="totalExpensesUSD">$0.00</h2>
+  </div>
+
+</div>
+
+<h3>Expense History</h3>
+
+<p id="expenseSummary">Loading expenses...</p>
+
 
   <div style="overflow-x:auto;">
     <table style="width:100%; border-collapse:collapse; min-width:750px;">
