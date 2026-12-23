@@ -1122,6 +1122,89 @@ document
   .getElementById("recordRewardButton")
   .addEventListener("click", recordMemberReward);
 
+async function loadCEOFinancialSummary() {
+  const message = document.getElementById("financialSummaryMessage");
+
+  message.textContent = "Calculating financial summary...";
+
+  try {
+    const { data: transactions, error: transactionError } = await db
+      .from("transactions")
+      .select("transaction_type, amount, currency, status");
+
+    if (transactionError) throw transactionError;
+
+    const { data: expenses, error: expenseError } = await db
+      .from("expenses")
+      .select("amount, currency");
+
+    if (expenseError) throw expenseError;
+
+    const completed = (transactions || []).filter(
+      item => item.status === "completed"
+    );
+
+    const currencies = ["NGN", "USD"];
+
+    currencies.forEach(currency => {
+      const revenue = completed
+        .filter(item =>
+          item.currency === currency &&
+          ["advertiser_payment", "membership_payment", "other_income"]
+            .includes(item.transaction_type)
+        )
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      const rewards = completed
+        .filter(item =>
+          item.currency === currency &&
+          item.transaction_type === "member_reward"
+        )
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      const operatingExpenses = (expenses || [])
+        .filter(item => item.currency === currency)
+        .reduce((sum, item) => sum + Number(item.amount || 0), 0);
+
+      const profit = revenue - rewards - operatingExpenses;
+
+      const symbol = currency === "NGN" ? "₦" : "$";
+
+      const format = value => symbol + value.toLocaleString(
+        currency === "NGN" ? "en-NG" : "en-US",
+        {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }
+      );
+
+      document.getElementById(
+        currency === "NGN" ? "revenueNGN" : "revenueUSD"
+      ).textContent = format(revenue);
+
+      document.getElementById(
+        currency === "NGN" ? "rewardsNGN" : "rewardsUSD"
+      ).textContent = format(rewards);
+
+      document.getElementById(
+        currency === "NGN" ? "expensesNGNSummary" : "expensesUSDSummary"
+      ).textContent = format(operatingExpenses);
+
+      document.getElementById(
+        currency === "NGN" ? "profitNGN" : "profitUSD"
+      ).textContent = format(profit);
+    });
+
+    message.textContent =
+      "Financial summary updated successfully. CEO earnings are awaiting allocation records.";
+
+  } catch (error) {
+    console.error("Financial summary error:", error);
+    message.textContent =
+      "Unable to calculate financial summary: " + error.message;
+  }
+}
+
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
