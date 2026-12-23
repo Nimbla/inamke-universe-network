@@ -157,6 +157,50 @@
     </div>
   </div>
 
+  <div class="admin-card" id="registeredMembersSection">
+
+    <h2>Registered Members</h2>
+    <p>View and manage ZUNIVRA member accounts.</p>
+
+    <div style="margin-bottom: 18px;">
+      <input
+        type="text"
+        id="memberSearch"
+        placeholder="Search members by name or member ID..."
+        style="width:100%; padding:13px; border-radius:7px;
+        border:1px solid #c9a646; background:#071426;
+        color:white; font-size:15px;"
+      >
+    </div>
+
+    <p id="membersMessage">Member records will appear here.</p>
+
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse;
+      min-width:650px;">
+
+        <thead>
+          <tr style="color:#e2bd55; text-align:left;">
+            <th style="padding:12px;">Member Name</th>
+            <th style="padding:12px;">Member ID</th>
+            <th style="padding:12px;">Account Status</th>
+            <th style="padding:12px;">Action</th>
+          </tr>
+        </thead>
+
+        <tbody id="membersTableBody">
+          <tr>
+            <td colspan="4" style="padding:15px;">
+              Members have not been loaded yet.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
 </section>
 
 
