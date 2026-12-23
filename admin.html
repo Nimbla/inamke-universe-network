@@ -370,6 +370,57 @@
 
 </div>
 
+<div class="admin-card" id="memberRewardManagement">
+
+  <h2>Member Reward Payments</h2>
+
+  <p>Record Naira payments made to members for completing approved tasks.</p>
+
+  <div style="display:grid; gap:12px;">
+
+    <input
+      type="text"
+      id="rewardMemberId"
+      placeholder="Enter Member ID (UUID)"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <input
+      type="number"
+      id="rewardAmount"
+      placeholder="Reward Amount (NGN)"
+      min="0.01"
+      step="0.01"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <input
+      type="text"
+      id="rewardReference"
+      placeholder="Payment Reference"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <input
+      type="text"
+      id="rewardDescription"
+      placeholder="Payment Description"
+      style="padding:13px; border-radius:7px;"
+    >
+
+    <button
+      type="button"
+      id="recordRewardButton"
+    >
+      Record Member Payment
+    </button>
+
+  </div>
+
+  <p id="rewardMessage"></p>
+
+</div>
+
 </section>
 
 
