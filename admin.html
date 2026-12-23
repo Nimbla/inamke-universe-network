@@ -1463,6 +1463,7 @@ await loadPlatformStats();
     await loadTransactions();
     await loadExpenses();
     await loadCEOFinancialSummary();
+    await loadCeoEarnings();
   } catch (error) {
   console.error("Admin access error:", error);
   status.textContent = "Error: " + error.message;
