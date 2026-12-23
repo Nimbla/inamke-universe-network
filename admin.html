@@ -354,6 +354,54 @@ async function loadMembers() {
 }
 
 
+window.updateMemberStatus = async function(memberId) {
+  const statusSelect = document.getElementById(`status-${memberId}`);
+  const noteElement = document.getElementById(`note-${memberId}`);
+
+  const newStatus = statusSelect?.value;
+
+  if (!["active", "suspended", "pending"].includes(newStatus)) {
+    alert("Invalid account status.");
+    return;
+  }
+
+  if (!confirm(`Change this member's status to ${newStatus}?`)) {
+    return;
+  }
+
+  try {
+    const { data: isAdmin, error: adminError } =
+      await db.rpc("is_admin");
+
+    if (adminError || !isAdmin) {
+      alert("Administrator permission required.");
+      return;
+    }
+
+    const { error } = await db
+      .from("member_status")
+      .upsert({
+        user_id: memberId,
+        status: newStatus,
+        admin_note: noteElement?.value.trim() || "",
+        updated_at: new Date().toISOString()
+      }, {
+        onConflict: "user_id"
+      });
+
+    if (error) throw error;
+
+    alert("Member status updated successfully.");
+
+    await loadMembers();
+    await loadPlatformStats();
+
+  } catch (error) {
+    console.error("Member status update error:", error);
+    alert("Could not update member status: " + error.message);
+  }
+};
+
 function renderMembers(members) {
   const tableBody = document.getElementById("membersTableBody");
   tableBody.replaceChildren();
