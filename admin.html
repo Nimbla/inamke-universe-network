@@ -317,11 +317,11 @@ async function loadMembers() {
 
   try {
     const { data: profiles, error: profilesError } = await db
-      .select("id, display_name, created_at, referred_by")
-  
-      .order("display_name", { ascending: true });
+  .from("profiles")
+  .select("id, display_name, created_at, referred_by")
+  .order("display_name", { ascending: true });
 
-    if (profilesError) throw profilesError;
+if (profilesError) throw profilesError;
 
     const { data: statuses, error: statusesError } = await db
       .from("member_status")
@@ -345,7 +345,7 @@ async function loadMembers() {
     message.textContent =
       "Total registered members: " + allMembers.length.toLocaleString();
 
-    searchInput.addEventListener("input", () => {
+    searchInput.oninput = () => {
       const search = searchInput.value.trim().toLowerCase();
 
       const filteredMembers = allMembers.filter(member =>
@@ -495,7 +495,6 @@ function renderMembers(members) {
     updateButton.type = "button";
     updateButton.textContent = "Update Status";
     updateButton.addEventListener("click", () => {
-  alert("Update button clicked.");
   window.updateMemberStatus(member.id);
 });
 const viewButton = document.createElement("button");
