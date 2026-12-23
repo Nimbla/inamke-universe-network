@@ -456,7 +456,10 @@ function renderMembers(members) {
     const updateButton = document.createElement("button");
     updateButton.type = "button";
     updateButton.textContent = "Update Status";
-    updateButton.onclick = () => window.updateMemberStatus(member.id);
+    updateButton.addEventListener("click", () => {
+  alert("Update button clicked.");
+  window.updateMemberStatus(member.id);
+});
 
     actionCell.append(
       statusSelect,
