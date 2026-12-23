@@ -346,18 +346,19 @@ if (profilesError) throw profilesError;
       "Total registered members: " + allMembers.length.toLocaleString();
 
     searchInput.oninput = () => {
-      const search = searchInput.value.trim().toLowerCase();
+  const search = searchInput.value.trim().toLowerCase();
 
-      const filteredMembers = allMembers.filter(member =>
-        (member.display_name || "").toLowerCase().includes(search) ||
-        member.id.toLowerCase().includes(search)
-      );
+  const filteredMembers = allMembers.filter(member =>
+    (member.display_name || "").toLowerCase().includes(search) ||
+    member.id.toLowerCase().includes(search)
+  );
 
-      renderMembers(filteredMembers);
-      message.textContent =
-        "Showing " + filteredMembers.length + " of " +
-        allMembers.length + " members.";
-    });
+  renderMembers(filteredMembers);
+
+  message.textContent =
+    "Showing " + filteredMembers.length + " of " +
+    allMembers.length + " members.";
+};
 
   } catch (error) {
     console.error("Member loading error:", error);
