@@ -413,7 +413,33 @@ window.updateMemberStatus = async function(memberId) {
     alert("Could not update member status: " + error.message);
   }
 };
+window.viewMemberDetails = function(memberId) {
+  const member = allMembers.find(item => item.id === memberId);
 
+  if (!member) {
+    alert("Member details not found.");
+    return;
+  }
+
+  document.getElementById("detailName").textContent =
+    member.display_name || "Unnamed Member";
+
+  document.getElementById("detailId").textContent =
+    member.id;
+
+  document.getElementById("detailStatus").textContent =
+    member.status;
+
+  document.getElementById("detailDate").textContent =
+    member.created_at
+      ? new Date(member.created_at).toLocaleString()
+      : "Not available";
+
+  document.getElementById("detailReferrer").textContent =
+    member.referred_by || "No referrer";
+
+  document.getElementById("memberDetailsPanel").hidden = false;
+};
 function renderMembers(members) {
   const tableBody = document.getElementById("membersTableBody");
   tableBody.replaceChildren();
