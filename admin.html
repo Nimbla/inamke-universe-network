@@ -198,7 +198,19 @@
 
       </table>
     </div>
+<div id="memberDetailsPanel" class="admin-card" hidden>
+  <h2>Member Details</h2>
 
+  <p><strong>Member Name:</strong> <span id="detailName"></span></p>
+  <p><strong>Member ID:</strong> <span id="detailId"></span></p>
+  <p><strong>Account Status:</strong> <span id="detailStatus"></span></p>
+  <p><strong>Registration Date:</strong> <span id="detailDate"></span></p>
+  <p><strong>Referred By:</strong> <span id="detailReferrer"></span></p>
+
+  <button type="button" onclick="document.getElementById('memberDetailsPanel').hidden = true">
+    Close Details
+  </button>
+</div>
   </div>
 
 </section>
