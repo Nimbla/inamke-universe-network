@@ -294,6 +294,101 @@ async function loadPlatformStats() {
   }
 }
    
+let allMembers = [];
+
+async function loadMembers() {
+  const message = document.getElementById("membersMessage");
+  const tableBody = document.getElementById("membersTableBody");
+  const searchInput = document.getElementById("memberSearch");
+
+  message.textContent = "Loading registered members...";
+
+  try {
+    const { data: profiles, error: profilesError } = await db
+      .from("profiles")
+      .select("id, display_name")
+      .order("display_name", { ascending: true });
+
+    if (profilesError) throw profilesError;
+
+    const { data: statuses, error: statusesError } = await db
+      .from("member_status")
+      .select("user_id, status");
+
+    if (statusesError) throw statusesError;
+
+    const statusMap = {};
+
+    (statuses || []).forEach(item => {
+      statusMap[item.user_id] = item.status;
+    });
+
+    allMembers = (profiles || []).map(member => ({
+      ...member,
+      status: statusMap[member.id] || "Not set"
+    }));
+
+    renderMembers(allMembers);
+
+    message.textContent =
+      "Total registered members: " + allMembers.length.toLocaleString();
+
+    searchInput.addEventListener("input", () => {
+      const search = searchInput.value.trim().toLowerCase();
+
+      const filteredMembers = allMembers.filter(member =>
+        (member.display_name || "").toLowerCase().includes(search) ||
+        member.id.toLowerCase().includes(search)
+      );
+
+      renderMembers(filteredMembers);
+      message.textContent =
+        "Showing " + filteredMembers.length + " of " +
+        allMembers.length + " members.";
+    });
+
+  } catch (error) {
+    console.error("Member loading error:", error);
+    message.textContent = "Unable to load members: " + error.message;
+  }
+}
+
+function renderMembers(members) {
+  const tableBody = document.getElementById("membersTableBody");
+  tableBody.replaceChildren();
+
+  if (!members.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 4;
+    cell.style.padding = "15px";
+    cell.textContent = "No members found.";
+
+    row.appendChild(cell);
+    tableBody.appendChild(row);
+    return;
+  }
+
+  members.forEach(member => {
+    const row = document.createElement("tr");
+
+    [member.display_name || "Unnamed Member",
+     member.id,
+     member.status,
+     "Management controls coming soon"
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.style.padding = "12px";
+      cell.style.borderTop = "1px solid #263c58";
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    tableBody.appendChild(row);
+  });
+}
+
 async function checkAdminAccess() {
   const status = document.getElementById("adminStatus");
   const dashboard = document.getElementById("adminDashboard");
@@ -322,6 +417,7 @@ async function checkAdminAccess() {
     status.textContent = "Administrator access verified.";
     dashboard.hidden = false;
 await loadPlatformStats();
+    await loadMembers();
   } catch (error) {
   console.error("Admin access error:", error);
   status.textContent = "Error: " + error.message;
