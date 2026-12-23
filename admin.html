@@ -1390,6 +1390,30 @@ async function loadCeoEarnings() {
     console.error("CEO earnings loading error:", error);
     message.textContent = "Unable to load CEO earnings: " + error.message;
   }
+}async function markCeoEarningPaid(id) {
+  const confirmed = window.confirm(
+    "Have you actually received this payment? Only continue if the payment has been received."
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await db
+    .from("ceo_earnings")
+    .update({
+      status: "paid",
+      paid_at: new Date().toISOString()
+    })
+    .eq("id", id)
+    .eq("status", "allocated");
+
+  if (error) {
+    alert("Unable to update payment: " + error.message);
+    return;
+  }
+
+  alert("CEO earning successfully marked as paid.");
+
+  await loadCeoEarnings();
 }
 
 
